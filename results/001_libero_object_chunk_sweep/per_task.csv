@@ -1,0 +1,41 @@
+suite,task_id,task,n_action_steps,episodes,successes,mean_steps,success_%
+libero_object,0,pick up the alphabet soup and place it in the basket,5,5,5,168.6,100.0
+libero_object,0,pick up the alphabet soup and place it in the basket,10,5,4,175.4,80.0
+libero_object,0,pick up the alphabet soup and place it in the basket,25,5,0,280.0,0.0
+libero_object,0,pick up the alphabet soup and place it in the basket,50,5,0,280.0,0.0
+libero_object,1,pick up the cream cheese and place it in the basket,5,5,3,187.4,60.0
+libero_object,1,pick up the cream cheese and place it in the basket,10,5,3,201.2,60.0
+libero_object,1,pick up the cream cheese and place it in the basket,25,5,5,136.2,100.0
+libero_object,1,pick up the cream cheese and place it in the basket,50,5,2,216.8,40.0
+libero_object,2,pick up the salad dressing and place it in the basket,5,5,5,121.4,100.0
+libero_object,2,pick up the salad dressing and place it in the basket,10,5,4,151.2,80.0
+libero_object,2,pick up the salad dressing and place it in the basket,25,5,4,144.4,80.0
+libero_object,2,pick up the salad dressing and place it in the basket,50,5,1,245.0,20.0
+libero_object,3,pick up the bbq sauce and place it in the basket,5,5,4,155.0,80.0
+libero_object,3,pick up the bbq sauce and place it in the basket,10,5,4,156.2,80.0
+libero_object,3,pick up the bbq sauce and place it in the basket,25,5,3,184.4,60.0
+libero_object,3,pick up the bbq sauce and place it in the basket,50,5,3,188.4,60.0
+libero_object,4,pick up the ketchup and place it in the basket,5,5,4,174.6,80.0
+libero_object,4,pick up the ketchup and place it in the basket,10,5,3,199.4,60.0
+libero_object,4,pick up the ketchup and place it in the basket,25,5,4,179.2,80.0
+libero_object,4,pick up the ketchup and place it in the basket,50,5,1,252.2,20.0
+libero_object,5,pick up the tomato sauce and place it in the basket,5,5,5,158.8,100.0
+libero_object,5,pick up the tomato sauce and place it in the basket,10,5,2,236.2,40.0
+libero_object,5,pick up the tomato sauce and place it in the basket,25,5,2,227.8,40.0
+libero_object,5,pick up the tomato sauce and place it in the basket,50,5,1,249.0,20.0
+libero_object,6,pick up the butter and place it in the basket,5,5,5,162.2,100.0
+libero_object,6,pick up the butter and place it in the basket,10,5,5,182.6,100.0
+libero_object,6,pick up the butter and place it in the basket,25,5,4,172.8,80.0
+libero_object,6,pick up the butter and place it in the basket,50,5,1,252.2,20.0
+libero_object,7,pick up the milk and place it in the basket,5,5,3,198.0,60.0
+libero_object,7,pick up the milk and place it in the basket,10,5,2,223.4,40.0
+libero_object,7,pick up the milk and place it in the basket,25,5,1,250.4,20.0
+libero_object,7,pick up the milk and place it in the basket,50,5,0,280.0,0.0
+libero_object,8,pick up the chocolate pudding and place it in the basket,5,5,5,148.2,100.0
+libero_object,8,pick up the chocolate pudding and place it in the basket,10,5,5,150.4,100.0
+libero_object,8,pick up the chocolate pudding and place it in the basket,25,5,4,189.2,80.0
+libero_object,8,pick up the chocolate pudding and place it in the basket,50,5,2,247.4,40.0
+libero_object,9,pick up the orange juice and place it in the basket,5,5,3,188.2,60.0
+libero_object,9,pick up the orange juice and place it in the basket,10,5,4,154.2,80.0
+libero_object,9,pick up the orange juice and place it in the basket,25,5,1,250.6,20.0
+libero_object,9,pick up the orange juice and place it in the basket,50,5,1,247.4,20.0

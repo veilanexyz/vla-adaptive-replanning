@@ -1,0 +1,10 @@
+# Анализ результатов (работает где угодно, в т.ч. на Mac)
+numpy
+pandas
+matplotlib
+
+# Прогоны в симуляторе (только Linux: LIBERO не поддерживает macOS)
+# pip install "lerobot[smolvla,libero]"
+
+# Тесты
+pytest

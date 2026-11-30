@@ -1,0 +1,11 @@
+# сырые прогоны и видео — тяжёлые, в git не кладём (компактные CSV лежат в results/)
+runs/
+*.mp4
+eval.log
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
