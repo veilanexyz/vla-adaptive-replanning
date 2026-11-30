@@ -1,0 +1,556 @@
+{
+  "per_task": [
+    {
+      "task_group": "libero_object",
+      "task_id": 0,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_rewards": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "successes": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 0,
+      "pc_success": 0.0,
+      "pc_success_ci95": [
+        2.7755575615628914e-15,
+        43.448246478317465
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 1,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "max_rewards": [
+          0.0,
+          1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "successes": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 2,
+      "pc_success": 40.0,
+      "pc_success_ci95": [
+        11.762077423264794,
+        76.9275718723987
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 2,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "max_rewards": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "successes": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 1,
+      "pc_success": 20.0,
+      "pc_success_ci95": [
+        3.6224108632430143,
+        62.44653702374745
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 3,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_rewards": [
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "successes": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 3,
+      "pc_success": 60.0,
+      "pc_success_ci95": [
+        23.072428127601295,
+        88.2379225767352
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 4,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "max_rewards": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "successes": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 1,
+      "pc_success": 20.0,
+      "pc_success_ci95": [
+        3.6224108632430143,
+        62.44653702374745
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 5,
+      "metrics": {
+        "sum_rewards": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_rewards": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "successes": [
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 1,
+      "pc_success": 20.0,
+      "pc_success_ci95": [
+        3.6224108632430143,
+        62.44653702374745
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 6,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "max_rewards": [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "successes": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 1,
+      "pc_success": 20.0,
+      "pc_success_ci95": [
+        3.6224108632430143,
+        62.44653702374745
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 7,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_rewards": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "successes": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 0,
+      "pc_success": 0.0,
+      "pc_success_ci95": [
+        2.7755575615628914e-15,
+        43.448246478317465
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 8,
+      "metrics": {
+        "sum_rewards": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "max_rewards": [
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "successes": [
+          true,
+          false,
+          false,
+          true,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 2,
+      "pc_success": 40.0,
+      "pc_success_ci95": [
+        11.762077423264794,
+        76.9275718723987
+      ]
+    },
+    {
+      "task_group": "libero_object",
+      "task_id": 9,
+      "metrics": {
+        "sum_rewards": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "max_rewards": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        "successes": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "video_paths": [
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_0.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_1.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_2.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_3.mp4",
+          "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_4.mp4"
+        ],
+        "predicted_video_paths": []
+      },
+      "n_episodes": 5,
+      "n_success": 1,
+      "pc_success": 20.0,
+      "pc_success_ci95": [
+        3.6224108632430143,
+        62.44653702374745
+      ]
+    }
+  ],
+  "per_group": {
+    "libero_object": {
+      "avg_sum_reward": 0.24,
+      "avg_max_reward": 0.24,
+      "pc_success": 24.0,
+      "n_episodes": 50,
+      "n_success": 12,
+      "pc_success_ci95": [
+        14.297391396991726,
+        37.412683757942915
+      ],
+      "video_paths": [
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_4.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_0.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_1.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_2.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_3.mp4",
+        "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_4.mp4"
+      ],
+      "predicted_video_paths": []
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 0.24,
+    "avg_max_reward": 0.24,
+    "pc_success": 24.0,
+    "n_episodes": 50,
+    "n_success": 12,
+    "pc_success_ci95": [
+      14.297391396991726,
+      37.412683757942915
+    ],
+    "eval_s": 3225.682083129883,
+    "eval_ep_s": 64.51364168167115,
+    "video_paths": [
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_0/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_1/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_2/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_3/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_4/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_5/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_6/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_7/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_8/eval_episode_4.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_0.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_1.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_2.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_3.mp4",
+      "/kaggle/working/vla_chunk_sweep/libero_object_n50/lerobot_out/videos/libero_object_9/eval_episode_4.mp4"
+    ],
+    "predicted_video_paths": []
+  }
+}

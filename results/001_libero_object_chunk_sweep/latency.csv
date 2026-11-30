@@ -1,0 +1,4 @@
+mode,ms_per_chunk
+fp32,790.7397860008132
+fp16 autocast,689.4104969996988
+fp32 + torch.compile,804.7075014992515
