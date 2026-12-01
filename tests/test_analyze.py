@@ -49,6 +49,21 @@ def test_extract_and_report(tmp_path, monkeypatch):
     assert len(eps) == 16
 
 
+def test_oracle_split(tmp_path):
+    # задача 0: лучше n=5; задача 1: лучше n=50 (и дешевле). 4 эпизода, выбор по первым 2.
+    rows = []
+    for t, good in [(0, 5), (1, 50)]:
+        for n in (5, 50):
+            for e in range(4):
+                rows.append({"suite": "s", "task_id": t, "n_action_steps": n, "episode": e,
+                             "success": n == good, "vla_calls": 100 // n})
+    pd.DataFrame(rows).to_csv(tmp_path / "episodes.csv", index=False)
+    res = analyze.oracle(tmp_path, select_episodes=2)
+    assert res["held_out_oracle"]["success_%"] == 100
+    assert res["held_out_fixed"][5]["success_%"] == 50
+    assert (tmp_path / "oracle.json").exists()
+
+
 def test_time_model_recovers_costs():
     steps = [8000, 9000, 10000, 12000]
     calls = [1700, 900, 400, 250]
