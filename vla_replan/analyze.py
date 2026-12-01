@@ -7,6 +7,9 @@
     # 2) из CSV -> таблицы и графики (видео больше не нужны)
     python -m vla_replan.analyze report results/001_libero_object_chunk_sweep
 
+    # 3) сколько даёт выбор n под задачу (оракул + честная отложенная оценка)
+    python -m vla_replan.analyze oracle results/001_libero_object_chunk_sweep
+
 LeRobot не пишет длину эпизода в eval_info.json, поэтому она восстанавливается по числу кадров
 в видео эпизода (1 кадр = 1 шаг среды; неудачные эпизоды упираются в лимит шагов).
 Число вызовов модели за эпизод = ceil(steps / n_action_steps).
@@ -222,6 +225,46 @@ def report(dest: Path) -> pd.DataFrame:
     return summary
 
 
+def _best_n_per_task(eps: pd.DataFrame) -> pd.DataFrame:
+    """Для каждой задачи — n с максимальным успехом (при равенстве — с меньшим числом вызовов)."""
+    g = (eps.groupby(["suite", "task_id", "n_action_steps"])
+         .agg(s=("success", "mean"), c=("vla_calls", "mean")).reset_index())
+    return (g.sort_values(["suite", "task_id", "s", "c"], ascending=[True, True, False, True])
+            .groupby(["suite", "task_id"]).head(1)[["suite", "task_id", "n_action_steps"]])
+
+
+def oracle(dest: Path, select_episodes: int | None = None) -> dict:
+    """Сколько даёт выбор n под задачу?
+
+    - in-sample оракул: лучшее n для задачи по всем эпизодам (оптимистичная оценка);
+    - честная оценка: n выбирается по первым `select_episodes` эпизодам каждой задачи,
+      качество меряется на остальных и сравнивается с фиксированными n на тех же эпизодах.
+    """
+    eps = pd.read_csv(dest / "episodes.csv")
+    if select_episodes is None:
+        select_episodes = int(eps.episode.max() + 1) // 2 + 1
+    res: dict = {"select_episodes": select_episodes}
+
+    def score(df: pd.DataFrame) -> dict:
+        return {"success_%": 100 * float(df.success.mean()),
+                "vla_calls_per_episode": float(df.vla_calls.mean()), "episodes": len(df)}
+
+    res["in_sample"] = score(eps.merge(_best_n_per_task(eps)))
+    sel, held = eps[eps.episode < select_episodes], eps[eps.episode >= select_episodes]
+    res["held_out_oracle"] = score(held.merge(_best_n_per_task(sel)))
+    res["held_out_fixed"] = {int(n): score(g) for n, g in held.groupby("n_action_steps")}
+    (dest / "oracle.json").write_text(json.dumps(res, indent=1))
+
+    print(f"in-sample оракул:   {res['in_sample']['success_%']:.0f}%, "
+          f"{res['in_sample']['vla_calls_per_episode']:.1f} вызовов/эп (оптимистично)")
+    print(f"выбор по эп. < {select_episodes}, оценка на остальных ({res['held_out_oracle']['episodes']} эп.):")
+    print(f"  оракул по задаче: {res['held_out_oracle']['success_%']:.0f}%, "
+          f"{res['held_out_oracle']['vla_calls_per_episode']:.1f} вызовов/эп")
+    for n, s in res["held_out_fixed"].items():
+        print(f"  фиксированное n={n}: {s['success_%']:.0f}%, {s['vla_calls_per_episode']:.1f} вызовов/эп")
+    return res
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -230,10 +273,16 @@ def main(argv: list[str] | None = None) -> None:
     e.add_argument("dest", type=Path)
     r = sub.add_parser("report", help="CSV -> summary, per_task, time_model, графики")
     r.add_argument("dest", type=Path)
+    o = sub.add_parser("oracle", help="сколько даёт выбор n под задачу (с честной отложенной оценкой)")
+    o.add_argument("dest", type=Path)
+    o.add_argument("--select-episodes", type=int, default=None,
+                   help="по скольким первым эпизодам задачи выбирать n (по умолчанию ~половина)")
     a = p.parse_args(argv)
     if a.cmd == "extract":
         extract(a.runs_root, a.dest)
         report(a.dest)
+    elif a.cmd == "oracle":
+        oracle(a.dest, a.select_episodes)
     else:
         report(a.dest)
 

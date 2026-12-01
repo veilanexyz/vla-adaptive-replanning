@@ -1,0 +1,35 @@
+{
+ "select_episodes": 3,
+ "in_sample": {
+  "success_%": 90.0,
+  "vla_calls_per_episode": 21.08,
+  "episodes": 50
+ },
+ "held_out_oracle": {
+  "success_%": 75.0,
+  "vla_calls_per_episode": 17.2,
+  "episodes": 20
+ },
+ "held_out_fixed": {
+  "5": {
+   "success_%": 80.0,
+   "vla_calls_per_episode": 34.9,
+   "episodes": 20
+  },
+  "10": {
+   "success_%": 70.0,
+   "vla_calls_per_episode": 19.3,
+   "episodes": 20
+  },
+  "25": {
+   "success_%": 50.0,
+   "vla_calls_per_episode": 9.1,
+   "episodes": 20
+  },
+  "50": {
+   "success_%": 25.0,
+   "vla_calls_per_episode": 5.45,
+   "episodes": 20
+  }
+ }
+}
