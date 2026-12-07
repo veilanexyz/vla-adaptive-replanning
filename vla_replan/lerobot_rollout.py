@@ -1,0 +1,102 @@
+"""Подключение петли к процессорам и симулятору LeRobot 0.6.1."""
+from __future__ import annotations
+
+from importlib import metadata
+from pathlib import Path
+
+LEROBOT_VERSION = "0.6.1"
+POLICY_ID = "HuggingFaceVLA/smolvla_libero"
+POLICY_REVISION = "6721902bc4d61e50a3bfdb11dfb4cb626f05d102"
+SUITE = "libero_object"
+
+
+class LiberoRollout:
+    def __init__(self, *, device: str, task_ids: list[int], max_steps: int | None):
+        version = metadata.version("lerobot")
+        if version != LEROBOT_VERSION:
+            raise RuntimeError(f"Нужен LeRobot {LEROBOT_VERSION}, установлен {version}.")
+
+        import torch
+        from huggingface_hub import snapshot_download
+        from lerobot.configs import PreTrainedConfig
+        from lerobot.envs import make_env, make_env_pre_post_processors, preprocess_observation
+        from lerobot.envs.configs import LiberoEnv
+        from lerobot.envs.libero import get_libero_dummy_action
+        from lerobot.envs.utils import NEW_ROLLOUT_OPTION
+        from lerobot.policies import make_policy, make_pre_post_processors
+        from lerobot.utils.constants import ACTION
+        from lerobot.utils.random_utils import set_seed
+
+        self.torch = torch
+        self.device = torch.device(device)
+        self.set_seed = set_seed
+        self.preprocess_observation = preprocess_observation
+        self.action_key = ACTION
+        self.reset_options = {NEW_ROLLOUT_OPTION: True}
+        self.initial_gripper = get_libero_dummy_action()[-1]
+        self._warm = False
+        env_cfg = LiberoEnv(task=SUITE, task_ids=task_ids, episode_length=max_steps)
+        checkpoint = Path(snapshot_download(POLICY_ID, revision=POLICY_REVISION))
+        cfg = PreTrainedConfig.from_pretrained(checkpoint)
+        cfg.pretrained_path = checkpoint
+        cfg.device = str(self.device)
+        self.policy = make_policy(cfg=cfg, env_cfg=env_cfg).eval()
+        self.preprocess, self.postprocess = make_pre_post_processors(
+            policy_cfg=cfg,
+            pretrained_path=checkpoint,
+            preprocessor_overrides={"device_processor": {"device": str(self.device)}},
+        )
+        self.env_preprocess, self.env_postprocess = make_env_pre_post_processors(
+            env_cfg=env_cfg, policy_cfg=cfg,
+        )
+        self.envs = make_env(env_cfg, n_envs=1, use_async_envs=False)[SUITE]
+
+    def configure(self, task_id: int, state_id: int, seed: int) -> None:
+        self.env = self.envs[task_id]
+        # LeRobot 0.6.1 increments init_state_id after reset and wraps it modulo the
+        # number of states. Set it explicitly so resuming can't silently change pairs.
+        self.base_env = self.env.envs[0].unwrapped
+        if not 0 <= state_id < len(self.base_env._init_states):
+            raise ValueError(f"У задачи {task_id} нет начального состояния {state_id}.")
+        self.state_id = state_id
+        self.seed = seed
+        self.task = self.base_env.task_description
+        self.max_steps = self.base_env._max_episode_steps
+        if not self._warm:
+            chunk = self.predict_chunk(self.reset())
+            self.action_for_env(chunk, 0)
+            self._warm = True
+
+    def reset(self) -> dict:
+        self.set_seed(self.seed)
+        self.policy.reset()
+        self.base_env.init_state_id = self.state_id
+        observation, _ = self.env.reset(seed=[self.seed], options=self.reset_options)
+        return observation
+
+    def predict_chunk(self, observation: dict):
+        with self.torch.inference_mode():
+            batch = self.preprocess_observation(observation)
+            batch["task"] = [self.task]
+            batch = self.preprocess(self.env_preprocess(batch))
+            chunk = self.policy.predict_action_chunk(batch)
+            if self.device.type == "cuda":
+                self.torch.cuda.synchronize(self.device)
+        return chunk
+
+    def action_for_env(self, chunk, index: int):
+        with self.torch.inference_mode():
+            action = self.postprocess(chunk[:, index, :])
+            action = self.env_postprocess({self.action_key: action})[self.action_key]
+            return action.cpu().numpy()
+
+    def step(self, action) -> tuple[dict, bool, bool]:
+        observation, _, terminated, truncated, info = self.env.step(action)
+        # make_env uses Gymnasium's NEXT_STEP autoreset in this release.
+        done = bool(terminated[0] or truncated[0])
+        success = bool(info["is_success"][0])
+        return observation, done, success
+
+    def close(self) -> None:
+        for env in self.envs.values():
+            env.close()
