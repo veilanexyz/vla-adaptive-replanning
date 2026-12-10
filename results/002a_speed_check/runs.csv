@@ -1,0 +1,3 @@
+run,suite,n_action_steps,wall_s,episodes,gpu,render,lerobot_version,compile
+libero_object_t0-1_n5,libero_object,5,1446,6,Tesla T4,egl,0.7.0,True
+libero_object_t0-1_n10,libero_object,10,1212,6,Tesla T4,egl,0.7.0,True

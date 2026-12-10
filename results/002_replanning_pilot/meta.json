@@ -1,0 +1,27 @@
+{
+  "suite": "libero_object",
+  "policy": "HuggingFaceVLA/smolvla_libero",
+  "policy_revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+  "task_ids": [0, 1, 2],
+  "calibration_states": [0, 1, 2],
+  "eval_states": [3, 4, 5],
+  "seed": 1000,
+  "max_steps": 280,
+  "fixed_horizons": {"fixed_1": 1, "fixed_3": 3, "fixed_5": 5, "fixed_10": 10},
+  "max_horizon": 10,
+  "gripper_deadband": 0.2,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "python": "3.13.16",
+  "render": "egl",
+  "versions": {"lerobot": "0.6.1", "torch": "2.11.0+cu130", "transformers": "5.5.4", "mujoco": "3.8.1",
+               "robosuite": "1.4.0", "gymnasium": "1.2.0", "hf-libero": "0.1.5"},
+  "source_sha256": {
+    "pilot.py": "76d539aa95995302049f83b0d5c4d8d6c3f96d9cd22c7d197414f4a714d51229",
+    "loop.py": "e62f3f915df7f73909bf19f6977e9979632b1ba3ddd899480abbe92622a3c84a",
+    "lerobot_rollout.py": "cb8f360ec0d5609b391f0a7d58bbd80183935c35afb134cdf2fdb3a01a6d0ab2",
+    "render.py": "6a0300a96b1363edca592e937fb6134d6cc06e2c1cc2c7a218bf595e2974311b"
+  },
+  "kaggle_notebook": "leraaaa/notebook5b08509d78 (version 2, 5425 s, GPU T4 x2)"
+}
