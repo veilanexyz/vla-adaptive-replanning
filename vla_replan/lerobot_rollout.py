@@ -10,8 +10,28 @@ POLICY_REVISION = "6721902bc4d61e50a3bfdb11dfb4cb626f05d102"
 SUITE = "libero_object"
 
 
+PRECISIONS = ("native", "fp16", "fp32")
+
+
+def set_precision(policy, precision: str) -> None:
+    """native: как загружает LeRobot (VLM и expert в bfloat16, на T4 эмулируется);
+    fp16: VLM и action expert в float16 (родной тип тензорных ядер T4), проекции остаются float32;
+    fp32: вся политика в float32. Тот же приём, что в Efficient VLA (src/evla/loading.py)."""
+    if precision == "native":
+        return
+    if precision == "fp16":
+        policy.model.vlm_with_expert.half()
+    elif precision == "fp32":
+        policy.float()
+    else:
+        raise ValueError(f"Неизвестная точность {precision!r}; допустимо: {PRECISIONS}")
+
+
 class LiberoRollout:
-    def __init__(self, *, device: str, task_ids: list[int], max_steps: int | None):
+    def __init__(self, *, device: str, task_ids: list[int], max_steps: int | None,
+                 variants: dict[str, dict] | None = None):
+        """variants: имя -> {"precision": ..., "num_steps": ...}. По умолчанию один вариант
+        "base" — чекпойнт как есть (так работает пилот 002)."""
         version = metadata.version("lerobot")
         if version != LEROBOT_VERSION:
             raise RuntimeError(f"Нужен LeRobot {LEROBOT_VERSION}, установлен {version}.")
@@ -34,13 +54,25 @@ class LiberoRollout:
         self.action_key = ACTION
         self.reset_options = {NEW_ROLLOUT_OPTION: True}
         self.initial_gripper = get_libero_dummy_action()[-1]
-        self._warm = False
+        self._warm: set[str] = set()
         env_cfg = LiberoEnv(task=SUITE, task_ids=task_ids, episode_length=max_steps)
         checkpoint = Path(snapshot_download(POLICY_ID, revision=POLICY_REVISION))
-        cfg = PreTrainedConfig.from_pretrained(checkpoint)
-        cfg.pretrained_path = checkpoint
-        cfg.device = str(self.device)
-        self.policy = make_policy(cfg=cfg, env_cfg=env_cfg).eval()
+        self.policies = {}
+        self.variant_info = {}
+        for name, spec in (variants or {"base": {}}).items():
+            cfg = PreTrainedConfig.from_pretrained(checkpoint)
+            cfg.pretrained_path = checkpoint
+            cfg.device = str(self.device)
+            if spec.get("num_steps") is not None:
+                cfg.num_steps = int(spec["num_steps"])
+            policy = make_policy(cfg=cfg, env_cfg=env_cfg).eval()
+            set_precision(policy, spec.get("precision", "native"))
+            self.policies[name] = policy
+            self.variant_info[name] = {"precision": spec.get("precision", "native"),
+                                       "num_steps": int(cfg.num_steps)}
+        self.variant = next(iter(self.policies))
+        self.policy = self.policies[self.variant]
+        # Процессоры не зависят от точности и числа шагов денойзинга: общие для всех вариантов.
         self.preprocess, self.postprocess = make_pre_post_processors(
             policy_cfg=cfg,
             pretrained_path=checkpoint,
@@ -51,7 +83,10 @@ class LiberoRollout:
         )
         self.envs = make_env(env_cfg, n_envs=1, use_async_envs=False)[SUITE]
 
-    def configure(self, task_id: int, state_id: int, seed: int) -> None:
+    def configure(self, task_id: int, state_id: int, seed: int, variant: str | None = None) -> None:
+        if variant is not None:
+            self.variant = variant
+            self.policy = self.policies[variant]
         self.env = self.envs[task_id]
         # LeRobot 0.6.1 increments init_state_id after reset and wraps it modulo the
         # number of states. Set it explicitly so resuming can't silently change pairs.
@@ -62,10 +97,11 @@ class LiberoRollout:
         self.seed = seed
         self.task = self.base_env.task_description
         self.max_steps = self.base_env._max_episode_steps
-        if not self._warm:
+        if self.variant not in self._warm:
+            # Прогрев каждого варианта до записи результатов (первый вызов медленнее).
             chunk = self.predict_chunk(self.reset())
             self.action_for_env(chunk, 0)
-            self._warm = True
+            self._warm.add(self.variant)
 
     def reset(self) -> dict:
         self.set_seed(self.seed)

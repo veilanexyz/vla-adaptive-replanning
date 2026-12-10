@@ -28,6 +28,8 @@ class Episode:
     wall_s: float = 0.0
     executed_horizons: list[int] = field(default_factory=list)
     completed_horizons: list[int] = field(default_factory=list)
+    # Номера шагов (1..steps), на которых исполнена смена команды захвата. Пишется для всех методов.
+    gripper_toggle_steps: list[int] = field(default_factory=list)
 
 
 def run_episode(
@@ -61,18 +63,22 @@ def run_episode(
             start = perf_counter()
             action = io.action_for_env(chunk, index)
             episode.action_processing_s += perf_counter() - start
-            if gripper_trigger:
-                # Последняя координата команды LIBERO: плюс закрывает захват.
-                gripper = float(action[0, -1])
-                if abs(gripper) > deadband:
-                    closed = gripper > 0
-                    changed = closed != last_gripper_closed
-                    last_gripper_closed = closed
+            # Последняя координата команды LIBERO: плюс закрывает захват. Смену команды отслеживаем
+            # всегда (для анализа), а горизонт по ней режем только при gripper_trigger.
+            gripper = float(action[0, -1])
+            toggled = False
+            if abs(gripper) > deadband:
+                closed = gripper > 0
+                toggled = closed != last_gripper_closed
+                last_gripper_closed = closed
+            changed = gripper_trigger and toggled
 
             start = perf_counter()
             observation, done, episode.success = io.step(action)
             episode.env_s += perf_counter() - start
             episode.steps += 1
+            if toggled:
+                episode.gripper_toggle_steps.append(episode.steps)
             if changed or done or episode.steps == max_steps:
                 break
 
