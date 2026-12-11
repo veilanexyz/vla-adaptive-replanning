@@ -1,0 +1,31 @@
+{
+  "experiment": "003",
+  "suite": "libero_object",
+  "policy": "HuggingFaceVLA/smolvla_libero",
+  "policy_revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+  "task_ids": [0, 1, 2],
+  "eval_states": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "methods": {"base_10": ["base", 10], "base_5": ["base", 5], "fast_1": ["fast", 1],
+              "fast_3": ["fast", 3], "fast_5": ["fast", 5], "fast_10": ["fast", 10]},
+  "variants": {"base": {"precision": "native", "num_steps": null}, "fast": {"precision": "fp16", "num_steps": 3}},
+  "seed": 1000,
+  "max_steps": 280,
+  "gripper_deadband": 0.2,
+  "detector_window": 60,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "python": "3.13.16",
+  "render": "egl",
+  "versions": {"lerobot": "0.6.1", "torch": "2.11.0+cu130", "transformers": "5.5.4", "mujoco": "3.3.7",
+               "robosuite": "1.4.0", "gymnasium": "1.2.0", "hf-libero": "0.1.6"},
+  "source_sha256": {
+    "exp003.py": "bc56681bae5dbf4a54fa0bae32f0200af00024b503424d2a82ecc8717e6bd805",
+    "pilot.py": "76d539aa95995302049f83b0d5c4d8d6c3f96d9cd22c7d197414f4a714d51229",
+    "loop.py": "fa8681fa8e6abb86106174825c7eebb451187d27286937a243effb27af0f9033",
+    "lerobot_rollout.py": "11f7e087f7e062e32a927529a0a27d5be9d57084c59949588074d19126a1c8f2",
+    "render.py": "6a0300a96b1363edca592e937fb6134d6cc06e2c1cc2c7a218bf595e2974311b"
+  },
+  "kaggle_notebook": "leraaaa/vla-replan-003-fast (version 2 '003 full', 10462 s, GPU T4 x2)",
+  "code_commit": "b97526e"
+}
