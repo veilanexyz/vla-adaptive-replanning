@@ -14,6 +14,33 @@ class RolloutIO(Protocol):
     def predict_chunk(self, observation: dict) -> Any: ...
     def action_for_env(self, chunk: Any, index: int) -> np.ndarray: ...
     def step(self, action: np.ndarray) -> tuple[dict, bool, bool]: ...
+    # Необязательно (нужны только реакциям эксперимента 004):
+    # reseed(seed) — новый seed шума политики; eef_height(observation) -> float | None.
+
+
+REACTIONS = ("none", "stop", "resample", "retreat")
+
+
+class SustainedMonitor:
+    """Онлайн-версия правила detector.sustained(G, D): тревога, когда серия переключений захвата
+    с паузами не длиннее gap шагов длится не меньше duration шагов. Вызывать update(step) на каждом
+    шаге, где исполнена смена команды захвата."""
+
+    def __init__(self, gap: int, duration: int):
+        self.gap, self.duration = gap, duration
+        self.reset()
+
+    def reset(self) -> None:
+        self.start: int | None = None
+        self.prev: int | None = None
+
+    def update(self, step: int) -> bool:
+        if self.prev is None or step - self.prev > self.gap:
+            self.start, alarm = step, False
+        else:
+            alarm = step - self.start >= self.duration
+        self.prev = step
+        return alarm
 
 
 @dataclass
@@ -30,6 +57,12 @@ class Episode:
     completed_horizons: list[int] = field(default_factory=list)
     # Номера шагов (1..steps), на которых исполнена смена команды захвата. Пишется для всех методов.
     gripper_toggle_steps: list[int] = field(default_factory=list)
+    # Детектор неудачи и реакции (эксперимент 004).
+    alarm_steps: list[int] = field(default_factory=list)
+    reactions: int = 0
+    stopped_early: bool = False
+    scripted_steps: int = 0
+    retreat_heights: list[list[float | None]] = field(default_factory=list)  # [z до, z после]
 
 
 def run_episode(
@@ -42,17 +75,51 @@ def run_episode(
     deadband: float = 0.2,
     random_horizons: tuple[int, ...] = (),
     rng: Random | None = None,
+    monitor: SustainedMonitor | None = None,
+    reaction: str = "none",
+    max_reactions: int = 2,
+    resample_horizon: int = 1,
+    resample_steps: int = 20,
+    reseed_base: int = 0,
+    retreat_open_steps: int = 5,
+    retreat_lift_steps: int = 10,
+    retreat_dz: float = 0.5,
 ) -> Episode:
-    """Исполняет очередную команду захвата до того, как запросить новый чанк."""
+    """Исполняет очередную команду захвата до того, как запросить новый чанк.
+
+    Если задан monitor, на каждой смене команды захвата проверяется тревога. Реакции:
+    none — только записать первую тревогу; stop — завершить эпизод; resample — сменить seed
+    шума и перепланировать с горизонтом resample_horizon в течение resample_steps шагов;
+    retreat — открыть захват и поднять руку (скриптовые действия), затем перепланировать.
+    После реакции детектор перезапускается; не больше max_reactions реакций на эпизод."""
+    if reaction not in REACTIONS:
+        raise ValueError(f"Неизвестная реакция {reaction!r}; допустимо: {REACTIONS}")
     episode = Episode()
     last_gripper_closed = initial_gripper > 0
+    monitor_active = monitor is not None
+    if monitor is not None:
+        monitor.reset()
+    override_until = 0
     wall_start = perf_counter()
     observation = io.reset()
     episode.env_s = perf_counter() - wall_start
 
+    def track_gripper(action) -> bool:
+        nonlocal last_gripper_closed
+        gripper = float(action[0, -1])
+        if abs(gripper) > deadband:
+            closed = gripper > 0
+            toggled = closed != last_gripper_closed
+            last_gripper_closed = closed
+            return toggled
+        return False
+
     done = False
     while not done and episode.steps < max_steps:
         limit = rng.choice(random_horizons) if rng is not None else horizon
+        if episode.steps < override_until:
+            limit = min(limit, resample_horizon)
+        pending = False
         start = perf_counter()
         chunk = io.predict_chunk(observation)
         episode.prediction_s += perf_counter() - start
@@ -65,12 +132,7 @@ def run_episode(
             episode.action_processing_s += perf_counter() - start
             # Последняя координата команды LIBERO: плюс закрывает захват. Смену команды отслеживаем
             # всегда (для анализа), а горизонт по ней режем только при gripper_trigger.
-            gripper = float(action[0, -1])
-            toggled = False
-            if abs(gripper) > deadband:
-                closed = gripper > 0
-                toggled = closed != last_gripper_closed
-                last_gripper_closed = closed
+            toggled = track_gripper(action)
             changed = gripper_trigger and toggled
 
             start = perf_counter()
@@ -79,7 +141,13 @@ def run_episode(
             episode.steps += 1
             if toggled:
                 episode.gripper_toggle_steps.append(episode.steps)
-            if changed or done or episode.steps == max_steps:
+                if monitor_active and monitor.update(episode.steps):
+                    episode.alarm_steps.append(episode.steps)
+                    if reaction == "none" or episode.reactions >= max_reactions:
+                        monitor_active = False       # дальше только исполняем политику
+                    else:
+                        pending = True
+            if changed or pending or done or episode.steps == max_steps:
                 break
 
         length = index + 1
@@ -88,6 +156,36 @@ def run_episode(
             episode.completed_horizons.append(length)
         if changed and length < limit and not (done or episode.steps == max_steps):
             episode.gripper_cuts += 1
+
+        if pending and not done and episode.steps < max_steps:
+            episode.reactions += 1
+            if reaction == "stop":
+                episode.stopped_early = True
+                break
+            if reaction == "resample":
+                if hasattr(io, "reseed"):
+                    io.reseed(reseed_base + 10007 * episode.reactions)
+                override_until = episode.steps + resample_steps
+            elif reaction == "retreat":
+                z0 = io.eef_height(observation) if hasattr(io, "eef_height") else None
+                total = retreat_open_steps + retreat_lift_steps
+                for i in range(total):
+                    if done or episode.steps >= max_steps:
+                        break
+                    dz = retreat_dz if i >= retreat_open_steps else 0.0
+                    action = np.array([[0.0, 0.0, dz, 0.0, 0.0, 0.0, -1.0]], dtype=np.float32)
+                    toggled = track_gripper(action)
+                    start = perf_counter()
+                    observation, done, episode.success = io.step(action)
+                    episode.env_s += perf_counter() - start
+                    episode.steps += 1
+                    episode.scripted_steps += 1
+                    if toggled:
+                        episode.gripper_toggle_steps.append(episode.steps)
+                z1 = io.eef_height(observation) if hasattr(io, "eef_height") else None
+                episode.retreat_heights.append([z0, z1])
+            if monitor is not None:
+                monitor.reset()
 
     episode.wall_s = perf_counter() - wall_start
     return episode

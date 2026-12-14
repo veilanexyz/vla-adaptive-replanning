@@ -126,6 +126,25 @@ class LiberoRollout:
             action = self.env_postprocess({self.action_key: action})[self.action_key]
             return action.cpu().numpy()
 
+    def reseed(self, offset: int) -> None:
+        """Новый seed шума политики посреди эпизода (реакция resample в 004)."""
+        self.set_seed(self.seed + int(offset))
+
+    @staticmethod
+    def eef_height(observation) -> float | None:
+        """Высота схвата для диагностики реакции retreat. Формат наблюдения LIBERO в LeRobot
+        менялся между версиями, поэтому ищем в нескольких местах и молча возвращаем None."""
+        try:
+            if "agent_pos" in observation:
+                return float(observation["agent_pos"][0][2])
+            state = observation.get("robot_state", {})
+            eef = state.get("eef", {})
+            if "pos" in eef:
+                return float(eef["pos"][0][2])
+        except Exception:
+            return None
+        return None
+
     def step(self, action) -> tuple[dict, bool, bool]:
         observation, _, terminated, truncated, info = self.env.step(action)
         # make_env uses Gymnasium's NEXT_STEP autoreset in this release.
