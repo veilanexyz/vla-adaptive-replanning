@@ -1,0 +1,7 @@
+scope,method,pairs,gained,lost,success_diff_pp,mcnemar_p,wall_s_diff
+all,resample,50,0,0,0.0,1.0,0.8649060325398465
+task_0,resample,30,0,0,0.0,1.0,1.1120197111666565
+tasks_1_2,resample,20,0,0,0.0,1.0,0.49423551459963166
+all,retreat,50,0,0,0.0,1.0,0.15565388095996469
+task_0,retreat,30,0,0,0.0,1.0,-0.0904135786333086
+tasks_1_2,retreat,20,0,0,0.0,1.0,0.5247550703498746

@@ -1,0 +1,32 @@
+{
+  "criterion": {
+    "min_gain_task0_pp": 10.0,
+    "max_lost_tasks12": 1
+  },
+  "verdict": {
+    "resample": {
+      "task0_gain_pp": 0.0,
+      "tasks12_lost": 0,
+      "useful": false
+    },
+    "retreat": {
+      "task0_gain_pp": 0.0,
+      "tasks12_lost": 0,
+      "useful": false
+    }
+  },
+  "stop": {
+    "episodes": 50,
+    "fails": 5,
+    "successes": 45,
+    "caught": 4,
+    "false_alarms": 1,
+    "tpr": 0.8,
+    "fpr": 0.022222222222222223,
+    "median_alarm_on_fail": 151.0,
+    "steps_saved": 510,
+    "steps_total": 7636,
+    "success_pct_with_stop": 88.0,
+    "success_pct_without_stop": 90.0
+  }
+}
