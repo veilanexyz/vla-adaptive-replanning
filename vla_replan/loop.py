@@ -16,6 +16,7 @@ class RolloutIO(Protocol):
     def step(self, action: np.ndarray) -> tuple[dict, bool, bool]: ...
     # Необязательно (нужны только реакциям эксперимента 004):
     # reseed(seed) — новый seed шума политики; eef_height(observation) -> float | None.
+    # Для записи траектории (trace=True, эксперимент 005): eef_pos(observation) -> [x, y, z] | None.
 
 
 REACTIONS = ("none", "stop", "resample", "retreat")
@@ -63,6 +64,11 @@ class Episode:
     stopped_early: bool = False
     scripted_steps: int = 0
     retreat_heights: list[list[float | None]] = field(default_factory=list)  # [z до, z после]
+    # Траектория (только при trace=True, эксперимент 005): по одному значению на шаг среды.
+    # action_norms — норма поступательной части команды (первые 3 координаты);
+    # eef_xyz — положение схвата после шага (если среда его отдаёт).
+    action_norms: list[float] = field(default_factory=list)
+    eef_xyz: list[list[float] | None] = field(default_factory=list)
 
 
 def run_episode(
@@ -84,6 +90,7 @@ def run_episode(
     retreat_open_steps: int = 5,
     retreat_lift_steps: int = 10,
     retreat_dz: float = 0.5,
+    trace: bool = False,
 ) -> Episode:
     """Исполняет очередную команду захвата до того, как запросить новый чанк.
 
@@ -103,6 +110,12 @@ def run_episode(
     wall_start = perf_counter()
     observation = io.reset()
     episode.env_s = perf_counter() - wall_start
+
+    def record(action, observation) -> None:
+        if trace:
+            episode.action_norms.append(round(float(np.linalg.norm(np.asarray(action)[0, :3])), 4))
+            pos = io.eef_pos(observation) if hasattr(io, "eef_pos") else None
+            episode.eef_xyz.append([round(v, 4) for v in pos] if pos is not None else None)
 
     def track_gripper(action) -> bool:
         nonlocal last_gripper_closed
@@ -139,6 +152,7 @@ def run_episode(
             observation, done, episode.success = io.step(action)
             episode.env_s += perf_counter() - start
             episode.steps += 1
+            record(action, observation)
             if toggled:
                 episode.gripper_toggle_steps.append(episode.steps)
                 if monitor_active and monitor.update(episode.steps):
@@ -180,6 +194,7 @@ def run_episode(
                     episode.env_s += perf_counter() - start
                     episode.steps += 1
                     episode.scripted_steps += 1
+                    record(action, observation)
                     if toggled:
                         episode.gripper_toggle_steps.append(episode.steps)
                 z1 = io.eef_height(observation) if hasattr(io, "eef_height") else None

@@ -29,9 +29,10 @@ def set_precision(policy, precision: str) -> None:
 
 class LiberoRollout:
     def __init__(self, *, device: str, task_ids: list[int], max_steps: int | None,
-                 variants: dict[str, dict] | None = None):
+                 variants: dict[str, dict] | None = None, suite: str = SUITE):
         """variants: имя -> {"precision": ..., "num_steps": ...}. По умолчанию один вариант
-        "base" — чекпойнт как есть (так работает пилот 002)."""
+        "base" — чекпойнт как есть (так работает пилот 002). suite — набор LIBERO
+        (libero_object, libero_spatial, libero_goal, libero_10); max_steps=None — лимит набора."""
         version = metadata.version("lerobot")
         if version != LEROBOT_VERSION:
             raise RuntimeError(f"Нужен LeRobot {LEROBOT_VERSION}, установлен {version}.")
@@ -55,7 +56,8 @@ class LiberoRollout:
         self.reset_options = {NEW_ROLLOUT_OPTION: True}
         self.initial_gripper = get_libero_dummy_action()[-1]
         self._warm: set[str] = set()
-        env_cfg = LiberoEnv(task=SUITE, task_ids=task_ids, episode_length=max_steps)
+        self.suite = suite
+        env_cfg = LiberoEnv(task=suite, task_ids=task_ids, episode_length=max_steps)
         checkpoint = Path(snapshot_download(POLICY_ID, revision=POLICY_REVISION))
         self.policies = {}
         self.variant_info = {}
@@ -81,7 +83,7 @@ class LiberoRollout:
         self.env_preprocess, self.env_postprocess = make_env_pre_post_processors(
             env_cfg=env_cfg, policy_cfg=cfg,
         )
-        self.envs = make_env(env_cfg, n_envs=1, use_async_envs=False)[SUITE]
+        self.envs = make_env(env_cfg, n_envs=1, use_async_envs=False)[suite]
 
     def configure(self, task_id: int, state_id: int, seed: int, variant: str | None = None) -> None:
         if variant is not None:
@@ -141,6 +143,19 @@ class LiberoRollout:
             eef = state.get("eef", {})
             if "pos" in eef:
                 return float(eef["pos"][0][2])
+        except Exception:
+            return None
+        return None
+
+    @staticmethod
+    def eef_pos(observation) -> list[float] | None:
+        """Положение схвата (x, y, z) для записи траектории в 005; None, если формат другой."""
+        try:
+            if "agent_pos" in observation:
+                return [float(v) for v in observation["agent_pos"][0][:3]]
+            eef = observation.get("robot_state", {}).get("eef", {})
+            if "pos" in eef:
+                return [float(v) for v in eef["pos"][0][:3]]
         except Exception:
             return None
         return None
