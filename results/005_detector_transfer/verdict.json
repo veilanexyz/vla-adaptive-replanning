@@ -1,0 +1,80 @@
+{
+  "criterion": {
+    "min_fails": 5,
+    "min_tpr": 0.6,
+    "max_fpr": 0.1,
+    "detector": {
+      "rule": "sustained",
+      "G": 30,
+      "D": 80
+    }
+  },
+  "suites": {
+    "libero_spatial": {
+      "stats": {
+        "episodes": 50,
+        "fails": 10,
+        "successes": 40,
+        "caught": 3,
+        "false_alarms": 0,
+        "tpr": 0.3,
+        "fpr": 0.0,
+        "median_alarm_on_fail": 174.0,
+        "median_alarm_on_fail_frac": 0.6214285714285714,
+        "steps_saved": 331,
+        "steps_total": 6689,
+        "success_pct_with_stop": 80.0,
+        "auc_longest_run": 0.93
+      },
+      "verdict": {
+        "transfers": false,
+        "tpr": 0.3,
+        "fpr": 0.0
+      }
+    },
+    "libero_goal": {
+      "stats": {
+        "episodes": 30,
+        "fails": 6,
+        "successes": 24,
+        "caught": 0,
+        "false_alarms": 0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "median_alarm_on_fail": null,
+        "median_alarm_on_fail_frac": null,
+        "steps_saved": 0,
+        "steps_total": 4197,
+        "success_pct_with_stop": 80.0,
+        "auc_longest_run": 0.7881944444444444
+      },
+      "verdict": {
+        "transfers": false,
+        "tpr": 0.0,
+        "fpr": 0.0
+      }
+    },
+    "libero_10": {
+      "stats": {
+        "episodes": 30,
+        "fails": 20,
+        "successes": 10,
+        "caught": 10,
+        "false_alarms": 0,
+        "tpr": 0.5,
+        "fpr": 0.0,
+        "median_alarm_on_fail": 317.5,
+        "median_alarm_on_fail_frac": 0.6105769230769231,
+        "steps_saved": 1981,
+        "steps_total": 12944,
+        "success_pct_with_stop": 33.333333333333336,
+        "auc_longest_run": 0.8925
+      },
+      "verdict": {
+        "transfers": false,
+        "tpr": 0.5,
+        "fpr": 0.0
+      }
+    }
+  }
+}

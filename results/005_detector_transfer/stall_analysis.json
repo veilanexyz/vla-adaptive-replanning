@@ -1,0 +1,41 @@
+{
+  "rule": {
+    "name": "stall",
+    "window": 20,
+    "eps_m": 0.01,
+    "min_run": 40,
+    "note": "exploratory: chosen after looking at 005 data; to be frozen and tested in 006"
+  },
+  "suites": {
+    "libero_spatial": {
+      "fails": 10,
+      "successes": 40,
+      "chatter_caught": 3,
+      "stall_caught": 2,
+      "either_caught": 5,
+      "chatter_false": 0,
+      "stall_false": 0,
+      "stall_longest_on_success_max": 1
+    },
+    "libero_goal": {
+      "fails": 6,
+      "successes": 24,
+      "chatter_caught": 0,
+      "stall_caught": 3,
+      "either_caught": 3,
+      "chatter_false": 0,
+      "stall_false": 0,
+      "stall_longest_on_success_max": 5
+    },
+    "libero_10": {
+      "fails": 20,
+      "successes": 10,
+      "chatter_caught": 10,
+      "stall_caught": 10,
+      "either_caught": 17,
+      "chatter_false": 0,
+      "stall_false": 0,
+      "stall_longest_on_success_max": 13
+    }
+  }
+}
