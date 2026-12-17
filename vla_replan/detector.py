@@ -57,6 +57,33 @@ def alarm_step(toggles: list[int], rule: str, p: dict) -> int | None:
     raise ValueError(f"неизвестное правило {rule!r}")
 
 
+# Признак «зависания» (разведочно найден в 005, заморожен для 006): схват за window шагов сместился
+# меньше чем на eps метров, и так min_run шагов подряд. Вход — положение схвата после каждого шага
+# (eef_xyz[i] — после шага i + 1; None, если неизвестно). Правило причинное: тревога на шаге t
+# использует только положения до шага t.
+STALL = {"window": 20, "eps": 0.01, "min_run": 40}
+
+
+def stall_run(eef_xyz: list, window: int = 20, eps: float = 0.01, min_run: int = 40) -> tuple[int, int | None]:
+    """(самая длинная серия «стоит на месте», шаг первой тревоги или None)."""
+    best = cur = 0
+    first = None
+    for i in range(window, len(eef_xyz)):
+        a, b = eef_xyz[i], eef_xyz[i - window]
+        if a is None or b is None:
+            cur = 0
+            continue
+        d = sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+        if d < eps:
+            cur += 1
+            best = max(best, cur)
+            if cur >= min_run and first is None:
+                first = i + 1
+        else:
+            cur = 0
+    return best, first
+
+
 @dataclass
 class Score:
     fails: int
