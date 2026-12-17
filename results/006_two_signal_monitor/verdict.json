@@ -1,0 +1,228 @@
+{
+  "criterion": {
+    "min_fails": 5,
+    "min_tpr": 0.6,
+    "max_fpr": 0.1,
+    "monitor": "either",
+    "chatter": {
+      "rule": "sustained",
+      "G": 30,
+      "D": 80
+    },
+    "stall": {
+      "window": 20,
+      "eps": 0.01,
+      "min_run": 40
+    }
+  },
+  "suites": {
+    "libero_spatial": {
+      "stats": {
+        "chatter": {
+          "signal": "chatter",
+          "episodes": 50,
+          "fails": 15,
+          "successes": 35,
+          "caught": 3,
+          "false_alarms": 0,
+          "tpr": 0.2,
+          "fpr": 0.0,
+          "median_alarm_on_fail": 215.0,
+          "median_alarm_on_fail_frac": 0.7678571428571429,
+          "steps_saved": 192,
+          "steps_total": 7877
+        },
+        "stall": {
+          "signal": "stall",
+          "episodes": 50,
+          "fails": 15,
+          "successes": 35,
+          "caught": 1,
+          "false_alarms": 0,
+          "tpr": 0.06666666666666667,
+          "fpr": 0.0,
+          "median_alarm_on_fail": 213.0,
+          "median_alarm_on_fail_frac": 0.7607142857142857,
+          "steps_saved": 67,
+          "steps_total": 7877
+        },
+        "either": {
+          "signal": "either",
+          "episodes": 50,
+          "fails": 15,
+          "successes": 35,
+          "caught": 4,
+          "false_alarms": 0,
+          "tpr": 0.26666666666666666,
+          "fpr": 0.0,
+          "median_alarm_on_fail": 214.0,
+          "median_alarm_on_fail_frac": 0.7642857142857142,
+          "steps_saved": 259,
+          "steps_total": 7877
+        }
+      },
+      "verdict": {
+        "passes": false,
+        "tpr": 0.26666666666666666,
+        "fpr": 0.0
+      },
+      "stall_longest_on_success_max": 1
+    },
+    "libero_goal": {
+      "stats": {
+        "chatter": {
+          "signal": "chatter",
+          "episodes": 30,
+          "fails": 8,
+          "successes": 22,
+          "caught": 0,
+          "false_alarms": 0,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "median_alarm_on_fail": null,
+          "median_alarm_on_fail_frac": null,
+          "steps_saved": 0,
+          "steps_total": 4787
+        },
+        "stall": {
+          "signal": "stall",
+          "episodes": 30,
+          "fails": 8,
+          "successes": 22,
+          "caught": 2,
+          "false_alarms": 0,
+          "tpr": 0.25,
+          "fpr": 0.0,
+          "median_alarm_on_fail": 182.5,
+          "median_alarm_on_fail_frac": 0.6083333333333334,
+          "steps_saved": 235,
+          "steps_total": 4787
+        },
+        "either": {
+          "signal": "either",
+          "episodes": 30,
+          "fails": 8,
+          "successes": 22,
+          "caught": 2,
+          "false_alarms": 0,
+          "tpr": 0.25,
+          "fpr": 0.0,
+          "median_alarm_on_fail": 182.5,
+          "median_alarm_on_fail_frac": 0.6083333333333334,
+          "steps_saved": 235,
+          "steps_total": 4787
+        }
+      },
+      "verdict": {
+        "passes": false,
+        "tpr": 0.25,
+        "fpr": 0.0
+      },
+      "stall_longest_on_success_max": 4
+    },
+    "libero_10": {
+      "stats": {
+        "chatter": {
+          "signal": "chatter",
+          "episodes": 30,
+          "fails": 16,
+          "successes": 14,
+          "caught": 9,
+          "false_alarms": 0,
+          "tpr": 0.5625,
+          "fpr": 0.0,
+          "median_alarm_on_fail": 281.0,
+          "median_alarm_on_fail_frac": 0.5403846153846154,
+          "steps_saved": 1862,
+          "steps_total": 11865
+        },
+        "stall": {
+          "signal": "stall",
+          "episodes": 30,
+          "fails": 16,
+          "successes": 14,
+          "caught": 6,
+          "false_alarms": 0,
+          "tpr": 0.375,
+          "fpr": 0.0,
+          "median_alarm_on_fail": 343.0,
+          "median_alarm_on_fail_frac": 0.6596153846153846,
+          "steps_saved": 1151,
+          "steps_total": 11865
+        },
+        "either": {
+          "signal": "either",
+          "episodes": 30,
+          "fails": 16,
+          "successes": 14,
+          "caught": 11,
+          "false_alarms": 0,
+          "tpr": 0.6875,
+          "fpr": 0.0,
+          "median_alarm_on_fail": 281.0,
+          "median_alarm_on_fail_frac": 0.5403846153846154,
+          "steps_saved": 2414,
+          "steps_total": 11865
+        }
+      },
+      "verdict": {
+        "passes": true,
+        "tpr": 0.6875,
+        "fpr": 0.0
+      },
+      "stall_longest_on_success_max": 20
+    },
+    "libero_object": {
+      "stats": {
+        "chatter": {
+          "signal": "chatter",
+          "episodes": 30,
+          "fails": 9,
+          "successes": 21,
+          "caught": 8,
+          "false_alarms": 1,
+          "tpr": 0.8888888888888888,
+          "fpr": 0.047619047619047616,
+          "median_alarm_on_fail": 141.0,
+          "median_alarm_on_fail_frac": 0.5035714285714286,
+          "steps_saved": 1053,
+          "steps_total": 5482
+        },
+        "stall": {
+          "signal": "stall",
+          "episodes": 30,
+          "fails": 9,
+          "successes": 21,
+          "caught": 0,
+          "false_alarms": 0,
+          "tpr": 0.0,
+          "fpr": 0.0,
+          "median_alarm_on_fail": null,
+          "median_alarm_on_fail_frac": null,
+          "steps_saved": 0,
+          "steps_total": 5482
+        },
+        "either": {
+          "signal": "either",
+          "episodes": 30,
+          "fails": 9,
+          "successes": 21,
+          "caught": 8,
+          "false_alarms": 1,
+          "tpr": 0.8888888888888888,
+          "fpr": 0.047619047619047616,
+          "median_alarm_on_fail": 141.0,
+          "median_alarm_on_fail_frac": 0.5035714285714286,
+          "steps_saved": 1053,
+          "steps_total": 5482
+        }
+      },
+      "verdict": {
+        "passes": true,
+        "tpr": 0.8888888888888888,
+        "fpr": 0.047619047619047616
+      },
+      "stall_longest_on_success_max": 31
+    }
+  }
+}
