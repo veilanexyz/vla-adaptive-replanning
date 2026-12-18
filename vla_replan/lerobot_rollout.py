@@ -128,6 +128,10 @@ class LiberoRollout:
             action = self.env_postprocess({self.action_key: action})[self.action_key]
             return action.cpu().numpy()
 
+    @staticmethod
+    def chunk_xyz(chunk):
+        return chunk[0, :, :3].detach().float().cpu().numpy()
+
     def reseed(self, offset: int) -> None:
         """Новый seed шума политики посреди эпизода (реакция resample в 004)."""
         self.set_seed(self.seed + int(offset))

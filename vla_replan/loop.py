@@ -14,6 +14,7 @@ class RolloutIO(Protocol):
     def predict_chunk(self, observation: dict) -> Any: ...
     def action_for_env(self, chunk: Any, index: int) -> np.ndarray: ...
     def step(self, action: np.ndarray) -> tuple[dict, bool, bool]: ...
+    def chunk_xyz(self, chunk: Any) -> np.ndarray: ...
     # Необязательно (нужны только реакциям эксперимента 004):
     # reseed(seed) — новый seed шума политики; eef_height(observation) -> float | None.
     # Для записи траектории (trace=True, эксперимент 005): eef_pos(observation) -> [x, y, z] | None.
@@ -71,6 +72,29 @@ class Episode:
     eef_xyz: list[list[float] | None] = field(default_factory=list)
 
 
+@dataclass
+class RolloutProfile:
+    """Время шагов и расхождение перекрывающихся действий для одного эпизода."""
+
+    overlap_steps: int
+    step_wall_s: list[float] = field(default_factory=list)
+    chunk_drift: list[tuple[int, float]] = field(default_factory=list)
+    _previous_xyz: np.ndarray | None = field(default=None, init=False)
+    _previous_step: int = field(default=0, init=False)
+
+    def observe_chunk(self, step: int, xyz: np.ndarray) -> None:
+        previous = self._previous_xyz
+        offset = step - self._previous_step
+        if previous is not None and 0 < offset < len(previous):
+            count = min(self.overlap_steps, len(previous) - offset, len(xyz))
+            delta = previous[offset:offset + count] - xyz[:count]
+            rms = float(np.sqrt(np.mean(np.sum(delta ** 2, axis=1))))
+            if np.isfinite(rms):
+                self.chunk_drift.append((step, rms))
+        self._previous_xyz = xyz.copy()
+        self._previous_step = step
+
+
 def run_episode(
     io: RolloutIO,
     *,
@@ -91,6 +115,7 @@ def run_episode(
     retreat_lift_steps: int = 10,
     retreat_dz: float = 0.5,
     trace: bool = False,
+    profile: RolloutProfile | None = None,
 ) -> Episode:
     """Исполняет очередную команду захвата до того, как запросить новый чанк.
 
@@ -137,6 +162,8 @@ def run_episode(
         chunk = io.predict_chunk(observation)
         episode.prediction_s += perf_counter() - start
         episode.vla_calls += 1
+        if profile is not None:
+            profile.observe_chunk(episode.steps, io.chunk_xyz(chunk))
         changed = False
 
         for index in range(limit):
@@ -161,6 +188,8 @@ def run_episode(
                         monitor_active = False       # дальше только исполняем политику
                     else:
                         pending = True
+            if profile is not None:
+                profile.step_wall_s.append(perf_counter() - wall_start)
             if changed or pending or done or episode.steps == max_steps:
                 break
 
@@ -195,6 +224,8 @@ def run_episode(
                     episode.steps += 1
                     episode.scripted_steps += 1
                     record(action, observation)
+                    if profile is not None:
+                        profile.step_wall_s.append(perf_counter() - wall_start)
                     if toggled:
                         episode.gripper_toggle_steps.append(episode.steps)
                 z1 = io.eef_height(observation) if hasattr(io, "eef_height") else None

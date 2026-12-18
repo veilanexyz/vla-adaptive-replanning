@@ -26,7 +26,7 @@ from pathlib import Path
 
 from .exp003 import wilson
 from .lerobot_rollout import LEROBOT_VERSION, POLICY_ID, POLICY_REVISION, LiberoRollout
-from .loop import SustainedMonitor, run_episode
+from .loop import RolloutProfile, SustainedMonitor, run_episode
 from .pilot import GRIPPER_DEADBAND, write_json
 from .render import pick_render_env
 
@@ -85,7 +85,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return a
 
 
-def collect(a: argparse.Namespace) -> list[dict]:
+def collect(a: argparse.Namespace, *, profile: bool = False) -> list[dict]:
     rows = []
     for suite, tasks in a.plan_map.items():
         runner = None
@@ -101,13 +101,17 @@ def collect(a: argparse.Namespace) -> list[dict]:
                                                max_steps=a.max_steps, variants={"fast": FAST}, suite=suite)
                     seed = a.seed + state_id
                     runner.configure(task_id, state_id, seed, "fast")
+                    profile_data = RolloutProfile(overlap_steps=HORIZON) if profile else None
                     m = run_episode(runner, max_steps=runner.max_steps, horizon=HORIZON,
                                     initial_gripper=runner.initial_gripper, deadband=GRIPPER_DEADBAND,
                                     monitor=SustainedMonitor(a.gap, a.duration), reaction="none",
-                                    trace=True)
+                                    trace=True, profile=profile_data)
                     row = dict(suite=suite, task_id=task_id, task=runner.task, state_id=state_id, seed=seed,
                                max_steps=runner.max_steps, horizon=HORIZON, **runner.variant_info["fast"],
                                **asdict(m))
+                    if profile_data is not None:
+                        row.update(step_wall_s=profile_data.step_wall_s,
+                                   chunk_drift=profile_data.chunk_drift)
                     write_json(path, row)
                     rows.append(row)
                     first = m.alarm_steps[0] if m.alarm_steps else None
