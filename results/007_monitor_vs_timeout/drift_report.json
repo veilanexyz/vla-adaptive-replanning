@@ -1,0 +1,92 @@
+{
+  "calibration_states": [
+    10,
+    11
+  ],
+  "held_out_states": [
+    12,
+    13,
+    14
+  ],
+  "max_fpr": 0.1,
+  "threshold": 1.435004472732544,
+  "method_selected": true,
+  "calibration": {
+    "fails": 11,
+    "successes": 29,
+    "caught": 4,
+    "false_alarms": 0,
+    "additional_caught": 1,
+    "additional_false_alarms": 0,
+    "tpr": 0.36363636363636365,
+    "fpr": 0.0
+  },
+  "held_out": {
+    "libero_spatial": {
+      "monitor": {
+        "fails": 8,
+        "successes": 22,
+        "caught": 1,
+        "false_alarms": 0,
+        "additional_caught": 0,
+        "additional_false_alarms": 0,
+        "tpr": 0.125,
+        "fpr": 0.0
+      },
+      "monitor_and_drift": {
+        "fails": 8,
+        "successes": 22,
+        "caught": 2,
+        "false_alarms": 0,
+        "additional_caught": 1,
+        "additional_false_alarms": 0,
+        "tpr": 0.25,
+        "fpr": 0.0
+      }
+    },
+    "libero_goal": {
+      "monitor": {
+        "fails": 8,
+        "successes": 22,
+        "caught": 2,
+        "false_alarms": 0,
+        "additional_caught": 0,
+        "additional_false_alarms": 0,
+        "tpr": 0.25,
+        "fpr": 0.0
+      },
+      "monitor_and_drift": {
+        "fails": 8,
+        "successes": 22,
+        "caught": 4,
+        "false_alarms": 0,
+        "additional_caught": 2,
+        "additional_false_alarms": 0,
+        "tpr": 0.5,
+        "fpr": 0.0
+      }
+    },
+    "all": {
+      "monitor": {
+        "fails": 16,
+        "successes": 44,
+        "caught": 3,
+        "false_alarms": 0,
+        "additional_caught": 0,
+        "additional_false_alarms": 0,
+        "tpr": 0.1875,
+        "fpr": 0.0
+      },
+      "monitor_and_drift": {
+        "fails": 16,
+        "successes": 44,
+        "caught": 6,
+        "false_alarms": 0,
+        "additional_caught": 3,
+        "additional_false_alarms": 0,
+        "tpr": 0.375,
+        "fpr": 0.0
+      }
+    }
+  }
+}
