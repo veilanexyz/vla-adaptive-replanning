@@ -79,6 +79,9 @@ class RolloutProfile:
     overlap_steps: int
     step_wall_s: list[float] = field(default_factory=list)
     chunk_drift: list[tuple[int, float]] = field(default_factory=list)
+    # Разброс k сэмплов одного вызова (эксперимент 008): RMS отклонения поступательных команд
+    # от среднего по сэмплам, по первым overlap_steps шагам чанка.
+    chunk_spread: list[tuple[int, float]] = field(default_factory=list)
     _previous_xyz: np.ndarray | None = field(default=None, init=False)
     _previous_step: int = field(default=0, init=False)
 
@@ -93,6 +96,15 @@ class RolloutProfile:
                 self.chunk_drift.append((step, rms))
         self._previous_xyz = xyz.copy()
         self._previous_step = step
+
+    def observe_samples(self, step: int, samples: np.ndarray) -> None:
+        """samples: [k, T, 3] — поступательные команды k сэмплов одного вызова."""
+        if samples is None or len(samples) < 2:
+            return
+        part = np.asarray(samples, dtype=np.float64)[:, :self.overlap_steps]
+        spread = float(np.sqrt(np.mean(np.sum(part.var(axis=0), axis=-1))))
+        if np.isfinite(spread):
+            self.chunk_spread.append((step, spread))
 
 
 def run_episode(
@@ -164,6 +176,9 @@ def run_episode(
         episode.vla_calls += 1
         if profile is not None:
             profile.observe_chunk(episode.steps, io.chunk_xyz(chunk))
+            samples = getattr(io, "sample_xyz", None)
+            if samples is not None:
+                profile.observe_samples(episode.steps, samples)
         changed = False
 
         for index in range(limit):

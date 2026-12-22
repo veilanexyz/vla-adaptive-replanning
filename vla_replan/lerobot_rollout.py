@@ -29,7 +29,7 @@ def set_precision(policy, precision: str) -> None:
 
 class LiberoRollout:
     def __init__(self, *, device: str, task_ids: list[int], max_steps: int | None,
-                 variants: dict[str, dict] | None = None, suite: str = SUITE):
+                 variants: dict[str, dict] | None = None, suite: str = SUITE, samples: int = 1):
         """variants: имя -> {"precision": ..., "num_steps": ...}. По умолчанию один вариант
         "base" — чекпойнт как есть (так работает пилот 002). suite — набор LIBERO
         (libero_object, libero_spatial, libero_goal, libero_10); max_steps=None — лимит набора."""
@@ -57,6 +57,10 @@ class LiberoRollout:
         self.initial_gripper = get_libero_dummy_action()[-1]
         self._warm: set[str] = set()
         self.suite = suite
+        # samples > 1: каждый вызов модели пакетом из k копий наблюдения (свой шум у каждой копии);
+        # исполняется первый сэмпл, поступательные команды всех k — в sample_xyz (эксперимент 008).
+        self.samples = int(samples)
+        self.sample_xyz = None
         env_cfg = LiberoEnv(task=suite, task_ids=task_ids, episode_length=max_steps)
         checkpoint = Path(snapshot_download(POLICY_ID, revision=POLICY_REVISION))
         self.policies = {}
@@ -117,10 +121,44 @@ class LiberoRollout:
             batch = self.preprocess_observation(observation)
             batch["task"] = [self.task]
             batch = self.preprocess(self.env_preprocess(batch))
+            if self.samples > 1:
+                batch = self._replicate(batch, self.samples)
             chunk = self.policy.predict_action_chunk(batch)
             if self.device.type == "cuda":
                 self.torch.cuda.synchronize(self.device)
+            if self.samples > 1:
+                self.sample_xyz = chunk[:, :, :3].detach().float().cpu().numpy()
+                chunk = chunk[:1]
         return chunk
+
+    def _replicate(self, batch: dict, k: int) -> dict:
+        out = {}
+        for key, value in batch.items():
+            if isinstance(value, self.torch.Tensor) and value.dim() > 0 and value.shape[0] == 1:
+                out[key] = value.repeat(k, *([1] * (value.dim() - 1)))
+            elif isinstance(value, list) and len(value) == 1:
+                out[key] = value * k
+            else:
+                out[key] = value
+        return out
+
+    def benchmark(self, reps: int = 10) -> dict:
+        """Время одного вызова при 1 и при self.samples сэмплах на текущем начальном состоянии."""
+        from time import perf_counter
+        observation = self.reset()
+        result, keep = {}, self.samples
+        try:
+            for k in sorted({1, keep}):
+                self.samples = k
+                self.predict_chunk(observation)            # прогрев размера пакета
+                start = perf_counter()
+                for _ in range(reps):
+                    self.predict_chunk(observation)
+                result[str(k)] = (perf_counter() - start) / reps
+        finally:
+            self.samples = keep
+            self.sample_xyz = None
+        return result
 
     def action_for_env(self, chunk, index: int):
         with self.torch.inference_mode():

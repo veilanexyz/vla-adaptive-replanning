@@ -85,7 +85,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return a
 
 
-def collect(a: argparse.Namespace, *, profile: bool = False) -> list[dict]:
+def collect(a: argparse.Namespace, *, profile: bool = False, samples: int = 1) -> list[dict]:
     rows = []
     for suite, tasks in a.plan_map.items():
         runner = None
@@ -97,10 +97,15 @@ def collect(a: argparse.Namespace, *, profile: bool = False) -> list[dict]:
                         rows.append(json.loads(path.read_text(encoding="utf-8")))
                         continue
                     if runner is None:
+                        extra = {"samples": samples} if samples > 1 else {}
                         runner = LiberoRollout(device=a.device, task_ids=sorted(tasks),
-                                               max_steps=a.max_steps, variants={"fast": FAST}, suite=suite)
+                                               max_steps=a.max_steps, variants={"fast": FAST}, suite=suite,
+                                               **extra)
                     seed = a.seed + state_id
                     runner.configure(task_id, state_id, seed, "fast")
+                    timing = a.cache / f"timing_{suite}.json"
+                    if samples > 1 and hasattr(runner, "benchmark") and not timing.exists():
+                        write_json(timing, runner.benchmark())
                     profile_data = RolloutProfile(overlap_steps=HORIZON) if profile else None
                     m = run_episode(runner, max_steps=runner.max_steps, horizon=HORIZON,
                                     initial_gripper=runner.initial_gripper, deadband=GRIPPER_DEADBAND,
@@ -112,6 +117,8 @@ def collect(a: argparse.Namespace, *, profile: bool = False) -> list[dict]:
                     if profile_data is not None:
                         row.update(step_wall_s=profile_data.step_wall_s,
                                    chunk_drift=profile_data.chunk_drift)
+                        if samples > 1:
+                            row.update(chunk_spread=profile_data.chunk_spread, samples=samples)
                     write_json(path, row)
                     rows.append(row)
                     first = m.alarm_steps[0] if m.alarm_steps else None
