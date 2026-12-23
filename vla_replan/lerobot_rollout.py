@@ -202,6 +202,19 @@ class LiberoRollout:
             return None
         return None
 
+    @staticmethod
+    def eef_pose(observation):
+        """Поза схвата для отвода в 009: положение (3,) и матрица поворота (3, 3) в осях контроллера.
+        В отличие от eef_pos не молчит: без ориентации отвод по пути невозможен."""
+        import numpy as np
+
+        eef = observation["robot_state"]["eef"]
+        return np.array(eef["pos"][0], dtype=float), np.array(eef["mat"][0], dtype=float)
+
+    def action_scale(self) -> list[float]:
+        """Масштаб команд контроллера (м и рад на единицу) — из самой среды, после reset."""
+        return [float(v) for v in self.base_env._env.robots[0].controller.output_max]
+
     def step(self, action) -> tuple[dict, bool, bool]:
         observation, _, terminated, truncated, info = self.env.step(action)
         # make_env uses Gymnasium's NEXT_STEP autoreset in this release.
