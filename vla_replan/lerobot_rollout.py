@@ -29,7 +29,8 @@ def set_precision(policy, precision: str) -> None:
 
 class LiberoRollout:
     def __init__(self, *, device: str, task_ids: list[int], max_steps: int | None,
-                 variants: dict[str, dict] | None = None, suite: str = SUITE, samples: int = 1):
+                 variants: dict[str, dict] | None = None, suite: str = SUITE, samples: int = 1,
+                 lazy_cameras: bool = False):
         """variants: имя -> {"precision": ..., "num_steps": ...}. По умолчанию один вариант
         "base" — чекпойнт как есть (так работает пилот 002). suite — набор LIBERO
         (libero_object, libero_spatial, libero_goal, libero_10); max_steps=None — лимит набора."""
@@ -57,6 +58,10 @@ class LiberoRollout:
         self.initial_gripper = get_libero_dummy_action()[-1]
         self._warm: set[str] = set()
         self.suite = suite
+        # lazy_cameras: кадры рисуются только для вызова модели, а не на каждом шаге (эксперимент 009).
+        self.lazy_cameras = bool(lazy_cameras)
+        self.cameras = None
+        self._blank = None          # последнее наблюдение, если вместо кадров в нём заглушки
         # samples > 1: каждый вызов модели пакетом из k копий наблюдения (свой шум у каждой копии);
         # исполняется первый сэмпл, поступательные команды всех k — в sample_xyz (эксперимент 008).
         self.samples = int(samples)
@@ -114,9 +119,26 @@ class LiberoRollout:
         self.policy.reset()
         self.base_env.init_state_id = self.state_id
         observation, _ = self.env.reset(seed=[self.seed], options=self.reset_options)
+        # Сброс пересоздаёт симулятор и датчики, поэтому подключаемся заново. Кадр после сброса настоящий.
+        self.cameras = None
+        if self.lazy_cameras:
+            from .lazy_cameras import LazyCameras
+            self.cameras = LazyCameras(self.base_env._env.env, list(self.base_env.camera_name))
+        self._blank = None
         return observation
 
+    def with_images(self, observation: dict) -> dict:
+        """Дорисовывает кадры последнего шага, если среда вернула вместо них заглушки."""
+        if self.cameras is None or self._blank is None:
+            return observation
+        if observation is not self._blank:
+            raise RuntimeError("Кадры есть только у последнего наблюдения.")
+        pixels = {self.base_env.camera_name_mapping[name]: self.cameras.render(name)[None]
+                  for name in self.base_env.camera_name}
+        return {**observation, "pixels": pixels}
+
     def predict_chunk(self, observation: dict):
+        observation = self.with_images(observation)
         with self.torch.inference_mode():
             batch = self.preprocess_observation(observation)
             batch["task"] = [self.task]
@@ -220,6 +242,8 @@ class LiberoRollout:
         # make_env uses Gymnasium's NEXT_STEP autoreset in this release.
         done = bool(terminated[0] or truncated[0])
         success = bool(info["is_success"][0])
+        if self.cameras is not None:
+            self._blank = observation
         return observation, done, success
 
     def close(self) -> None:

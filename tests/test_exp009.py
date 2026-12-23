@@ -22,7 +22,9 @@ class Runner(Arm):
     """Задача 0 — дребезг до отката, после него успех; 1 — быстрый успех; 2 — неудача без сигналов."""
     log = []
 
-    def __init__(self, *, device, task_ids, max_steps, variants, suite):
+    def __init__(self, *, device, task_ids, max_steps, variants, suite, lazy_cameras):
+        assert lazy_cameras
+        self.lazy_cameras, self.broken = lazy_cameras, False
         self.max_steps, self.suite = max_steps, suite
         self.variant_info = {"fast": {"precision": "fp16", "num_steps": 3}}
         super().__init__(circle)
@@ -47,6 +49,10 @@ class Runner(Arm):
     def action_scale(self):
         return [0.05] * 3 + [0.5] * 3
 
+    def with_images(self, observation):
+        shade = 1 + len(self.sent) + (self.lazy_cameras and self.broken)
+        return {"pixels": {"image": np.full((1, 4, 4, 3), shade, dtype=np.uint8)}}
+
     def close(self):
         pass
 
@@ -65,7 +71,7 @@ def args(tmp_path, *extra):
 def test_plan_uses_only_new_states(tmp_path):
     a = exp009.parse_args([])
     assert {s: (len(t), t[0]) for s, t in a.plan_map.items()} == {
-        "libero_object": (10, [46, 47, 48, 49]), "libero_10": (10, list(range(20, 30)))}
+        "libero_object": (10, [46, 47, 48, 49]), "libero_10": (10, list(range(20, 40)))}
     for bad in (["--plan", "libero_10:0-9:15-19"], ["--plan", "libero_goal:0-9:30-31"], ["--shard", "2/2"],
                 ["--shard", "x"]):
         with pytest.raises(SystemExit):
@@ -75,10 +81,10 @@ def test_plan_uses_only_new_states(tmp_path):
 def test_shards_split_plan_and_keep_tasks_balanced(tmp_path):
     parts = [exp009.episodes(exp009.parse_args(["--shard", f"{i}/2"]), "libero_10") for i in range(2)]
     whole = exp009.episodes(exp009.parse_args([]), "libero_10")
-    assert not set(parts[0]) & set(parts[1]) and set(parts[0]) | set(parts[1]) == set(whole) and len(whole) == 100
+    assert not set(parts[0]) & set(parts[1]) and set(parts[0]) | set(parts[1]) == set(whole) and len(whole) == 200
     assert whole[:10] == [(t, 20) for t in range(10)]
     for part in parts:
-        assert len(part) == 50 and {t: sum(x == t for x, _ in part) for t in range(10)} == dict.fromkeys(range(10), 5)
+        assert len(part) == 100 and {t: sum(x == t for x, _ in part) for t in range(10)} == dict.fromkeys(range(10), 10)
 
 
 def test_collect_skips_identical_runs_and_reports(tmp_path, stub):
@@ -144,6 +150,16 @@ def test_wrong_controller_scale_is_rejected(tmp_path, stub, monkeypatch):
     a.cache.mkdir()
     with pytest.raises(RuntimeError, match="Масштаб"):
         exp009.collect(a, time.monotonic())
+
+
+def test_camera_check_rejects_different_frames():
+    runner = Runner(device="cpu", task_ids=[2], max_steps=240, variants={}, suite="libero_10", lazy_cameras=True)
+    runner.configure(2, 20, 1020, "fast")
+    slow, fast = exp009.check_cameras(runner)
+    assert slow >= 0 and fast >= 0 and runner.lazy_cameras
+    runner.broken = True
+    with pytest.raises(RuntimeError, match="Кадры"):
+        exp009.check_cameras(runner)
 
 
 def fake(state, none, alarm, timer, suite="libero_10", none_alarm=True):

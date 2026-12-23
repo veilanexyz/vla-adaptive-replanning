@@ -6,6 +6,8 @@
 - alarm — откат на 100 шагов по пройденному пути на тревоге замороженных сигналов;
 - timer — такой же откат по тайм-ауту из 007b, без сигналов.
 
+Кадры камер рисуются только для вызовов модели (lazy_cameras.py): на Kaggle это в разы быстрее.
+
 До первого отката варианты совпадают. Поэтому если в none тревоги не было, alarm отдельно не запускается
 (результат тот же), а timer не запускается, если none закончился до тайм-аута.
 
@@ -30,6 +32,8 @@ from dataclasses import asdict
 from importlib import metadata
 from pathlib import Path
 
+import numpy as np
+
 from . import backtrack, exp005, exp006, exp007
 from .backtrack import POSITION_SCALE, ROTATION_SCALE, Forced, Monitor, Timer, run_trial
 from .detector import STALL, alarm_step, stall_run
@@ -47,7 +51,7 @@ SUITES = {
     "libero_object": dict(limit=560, standard=280, timeout=252, signals=("chatter", "stall")),
     "libero_10": dict(limit=980, standard=520, timeout=372, signals=("chatter", "stall", "drift")),
 }
-DEFAULT_PLAN = "libero_object:0-9:46-49,libero_10:0-9:20-29"
+DEFAULT_PLAN = "libero_object:0-9:46-49,libero_10:0-9:20-39"
 MAIN_SUITE = "libero_10"
 METHODS = ("none", "alarm", "timer")
 DRIFT_THRESHOLD = 1.435004472732544          # заморожен по 007, подтверждён критерием D в 008
@@ -137,9 +141,37 @@ def check_scale(runner) -> None:
         raise RuntimeError(f"Масштаб команд контроллера {scale}, а отвод рассчитан на {expected}.")
 
 
+def check_cameras(runner, chunks: int = 6) -> tuple[float, float]:
+    """Кадры по требованию обязаны совпасть с обычными, траектория тоже. Возвращает секунды на шаг среды."""
+    runs = []
+    for lazy in (False, True):
+        runner.lazy_cameras = lazy
+        observation = runner.reset()
+        frames, seconds = [], 0.0
+        for _ in range(chunks):
+            chunk = runner.predict_chunk(observation)
+            for index in range(exp005.HORIZON):
+                action = runner.action_for_env(chunk, index)
+                start = time.perf_counter()
+                observation, done, _ = runner.step(action)
+                seconds += time.perf_counter() - start
+                if done:
+                    raise RuntimeError("Эпизод закончился во время проверки камер.")
+            start = time.perf_counter()
+            pixels = runner.with_images(observation)["pixels"]
+            seconds += time.perf_counter() - start
+            frames.append({name: image.copy() for name, image in pixels.items()})
+        runs.append((frames, runner.eef_pose(observation), seconds / (chunks * exp005.HORIZON)))
+    (usual, pose, slow), (lazy_frames, lazy_pose, fast) = runs
+    same = all(np.array_equal(a[name], b[name]) and a[name].any() for a, b in zip(usual, lazy_frames) for name in a)
+    if not same or not all(np.array_equal(a, b) for a, b in zip(pose, lazy_pose)):
+        raise RuntimeError("Кадры по требованию отличаются от обычных: прогон остановлен.")
+    return slow, fast
+
+
 def make_runner(a: argparse.Namespace, suite: str, task_ids: list[int]):
     return LiberoRollout(device=a.device, task_ids=task_ids, max_steps=settings(suite, a.smoke)["limit"],
-                         variants={"fast": exp005.FAST}, suite=suite)
+                         variants={"fast": exp005.FAST}, suite=suite, lazy_cameras=True)
 
 
 def release(runner) -> None:
@@ -382,7 +414,9 @@ def main(argv: list[str] | None = None) -> None:
                 runner.configure(min(tasks), min(tasks[min(tasks)]), a.seed, "fast")
                 check_scale(runner)
                 position, _ = runner.eef_pose(runner.reset())
-                print(f"{suite}: контроллер {runner.action_scale()}, схват {position.round(3).tolist()}", flush=True)
+                slow, fast = check_cameras(runner)
+                print(f"{suite}: контроллер {runner.action_scale()}, схват {position.round(3).tolist()}, кадры "
+                      f"совпали, шаг среды {1000 * slow:.0f} → {1000 * fast:.0f} мс", flush=True)
             finally:
                 release(runner)
         return
@@ -396,7 +430,7 @@ def main(argv: list[str] | None = None) -> None:
         experiment="009", smoke=a.smoke, policy=POLICY_ID, policy_revision=POLICY_REVISION,
         plan={s: {str(t): v for t, v in tasks.items()} for s, tasks in a.plan_map.items()},
         suites={s: settings(s, a.smoke) | {"signals": list(SUITES[s]["signals"])} for s in a.plan_map},
-        horizon=exp005.HORIZON, variant=exp005.FAST,
+        horizon=exp005.HORIZON, variant=exp005.FAST, lazy_cameras=True,
         chatter={"rule": "sustained", "G": exp006.GAP, "D": exp006.DURATION}, stall=STALL,
         drift_threshold=DRIFT_THRESHOLD,
         retreat=dict(depth=backtrack.DEPTH, cooldown=backtrack.COOLDOWN, max_retreats=backtrack.MAX_RETREATS,
@@ -408,7 +442,7 @@ def main(argv: list[str] | None = None) -> None:
                   ("lerobot", "torch", "transformers", "mujoco", "robosuite", "gymnasium", "hf-libero")},
         source_sha256={n: hashlib.sha256((src / n).read_bytes()).hexdigest()
                        for n in ("exp009.py", "backtrack.py", "exp007.py", "exp006.py", "exp005.py", "detector.py",
-                                 "loop.py", "lerobot_rollout.py", "render.py")},
+                                 "loop.py", "lerobot_rollout.py", "lazy_cameras.py", "render.py")},
     )
     a.cache.mkdir(parents=True, exist_ok=True)
     with locked(a.cache / ".meta.lock", wait=True):

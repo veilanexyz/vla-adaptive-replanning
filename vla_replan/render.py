@@ -25,7 +25,8 @@ def pick_render_env(prefer: tuple[str, ...] = ("egl", "osmesa"), verbose: bool =
     """Возвращает переменные окружения для рабочего бэкенда.
 
     На macOS возвращает {} (MuJoCo сам использует встроенный бэкенд).
-    EGL рендерит на GPU и намного быстрее OSMesa (программный рендеринг на CPU).
+    EGL может рендерить на GPU, OSMesa — только на CPU. На Kaggle EGL даёт одно устройство — программный llvmpipe,
+    то есть рисует тоже процессор (проверено в smoke 009). См. lazy_cameras.py.
     """
     if platform.system() != "Linux":
         return {}
