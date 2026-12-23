@@ -183,3 +183,7 @@ python -m vla_replan.analyze extract runs/fixed_sweep results/fixed_sweep
   датированной поправкой.
 - В 001 длина эпизода восстанавливается по числу кадров видео, поэтому видео удаляются
   только **после** `analyze extract`.
+
+## Лицензия
+
+Код и результаты — под лицензией [MIT](LICENSE).
