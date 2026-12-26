@@ -72,6 +72,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p.add_argument("--out", type=Path, default=Path("results/009_backtrack"))
     p.add_argument("--cache", type=Path, help="папка для возобновления (по умолчанию runs/<out>)")
     p.add_argument("--plan", help="набор:задачи:состояния через запятую")
+    p.add_argument("--tasks", help="только эти задачи плана, например 3,8,9")
     p.add_argument("--shard", default="0/1", help="i/n: доля эпизодов этого процесса")
     p.add_argument("--hours", type=float, default=10.5, help="не начинать новый эпизод после стольких часов")
     p.add_argument("--seed", type=int, default=1000)
@@ -89,6 +90,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
             p.error(f"--plan: в 009 только наборы {', '.join(SUITES)}")
         if any(s < FIRST_FREE_STATE[suite] for states in tasks.values() for s in states):
             p.error(f"--plan: состояния {suite} до {FIRST_FREE_STATE[suite]} уже использованы")
+    if a.tasks:
+        chosen = {int(t) for t in a.tasks.split(",")}
+        a.plan_map = {s: {t: v for t, v in tasks.items() if t in chosen} for s, tasks in a.plan_map.items()}
+        if not all(a.plan_map.values()):
+            p.error("--tasks: в плане нет таких задач")
     try:
         a.shard_index, a.shard_count = (int(x) for x in a.shard.split("/"))
     except ValueError:
@@ -169,6 +175,16 @@ def check_cameras(runner, chunks: int = 6) -> tuple[float, float]:
     return slow, fast
 
 
+def check_scene(runner) -> dict:
+    """Два сброса одного состояния обязаны дать одну и ту же сцену."""
+    runner.reset()
+    first = runner.fixtures()
+    runner.reset()
+    if runner.fixtures() != first:
+        raise RuntimeError(f"Сцена меняется от сброса к сбросу: {first} и {runner.fixtures()}.")
+    return first
+
+
 def make_runner(a: argparse.Namespace, suite: str, task_ids: list[int]):
     return LiberoRollout(device=a.device, task_ids=task_ids, max_steps=settings(suite, a.smoke)["limit"],
                          variants={"fast": exp005.FAST}, suite=suite, lazy_cameras=True)
@@ -213,7 +229,9 @@ def collect(a: argparse.Namespace, started: float) -> bool:
                                           initial_gripper=runner.initial_gripper, deadband=GRIPPER_DEADBAND)
                         row = dict(suite=suite, task_id=task_id, task=runner.task, state_id=state_id, seed=seed,
                                    method=method, limit=conf["limit"], **runner.variant_info["fast"],
-                                   **asdict(trial))
+                                   fixtures=runner.fixtures(), **asdict(trial))
+                        if none is not None and row["fixtures"] != none["fixtures"]:
+                            raise RuntimeError(f"{suite} {task_id}/{state_id}: сцена {method} отличается от none.")
                         write_json(path, row)
                         back = "; ".join(f"{r['signal']}@{r['step']} {100 * r['start_m']:.0f}→"
                                          f"{100 * r['error_m']:.1f} см за {r['steps']}" for r in row["retreats"])
@@ -385,6 +403,8 @@ def write_report(out: Path, eps: list[dict], missing: int, config: dict, smoke: 
             print(f"{suite:14s} {m:6s} успех {s['successes']}/{s['episodes']} (в штатном лимите "
                   f"{s['successes_standard']}), откат в {s['with_retreat']} эп., {s['mean_steps']:.0f} шагов")
     print(json.dumps({"verdict": full["verdict"], "checks": full["checks"]}, ensure_ascii=False, indent=1))
+    if full["checks"]["prefix_same"] != full["checks"]["prefix_total"]:
+        print("ВНИМАНИЕ: варианты разошлись до первого отката, парное сравнение ненадёжно.")
     return full
 
 
@@ -414,9 +434,10 @@ def main(argv: list[str] | None = None) -> None:
                 runner.configure(min(tasks), min(tasks[min(tasks)]), a.seed, "fast")
                 check_scale(runner)
                 position, _ = runner.eef_pose(runner.reset())
+                scene = check_scene(runner)
                 slow, fast = check_cameras(runner)
-                print(f"{suite}: контроллер {runner.action_scale()}, схват {position.round(3).tolist()}, кадры "
-                      f"совпали, шаг среды {1000 * slow:.0f} → {1000 * fast:.0f} мс", flush=True)
+                print(f"{suite}: контроллер {runner.action_scale()}, схват {position.round(3).tolist()}, сцена "
+                      f"повторяется ({', '.join(scene)}), кадры совпали, шаг среды {1000 * slow:.0f} → {1000 * fast:.0f} мс", flush=True)
             finally:
                 release(runner)
         return
@@ -430,7 +451,7 @@ def main(argv: list[str] | None = None) -> None:
         experiment="009", smoke=a.smoke, policy=POLICY_ID, policy_revision=POLICY_REVISION,
         plan={s: {str(t): v for t, v in tasks.items()} for s, tasks in a.plan_map.items()},
         suites={s: settings(s, a.smoke) | {"signals": list(SUITES[s]["signals"])} for s in a.plan_map},
-        horizon=exp005.HORIZON, variant=exp005.FAST, lazy_cameras=True,
+        horizon=exp005.HORIZON, variant=exp005.FAST, lazy_cameras=True, scene_fix=True,
         chatter={"rule": "sustained", "G": exp006.GAP, "D": exp006.DURATION}, stall=STALL,
         drift_threshold=DRIFT_THRESHOLD,
         retreat=dict(depth=backtrack.DEPTH, cooldown=backtrack.COOLDOWN, max_retreats=backtrack.MAX_RETREATS,

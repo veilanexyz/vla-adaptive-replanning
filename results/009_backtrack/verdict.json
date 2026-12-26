@@ -1,0 +1,424 @@
+{
+  "criteria": {
+    "main_suite": "libero_10",
+    "min_net_pp": 5.0,
+    "alpha": 0.05,
+    "max_broken": 0.05,
+    "return_error_m": 0.02,
+    "min_returned": 0.9
+  },
+  "smoke": false,
+  "verdict": {
+    "A_retreat_helps": {
+      "passes": false,
+      "pairs": 200,
+      "rescued": 7,
+      "broken": 2,
+      "net_pp": 2.5,
+      "ci95": [
+        -0.5,
+        5.5
+      ],
+      "mcnemar_p": 0.1796875
+    },
+    "B_signal_beats_timer": {
+      "passes": false,
+      "pairs": 200,
+      "rescued": 8,
+      "broken": 2,
+      "net_pp": 3.0,
+      "ci95": [
+        0.0,
+        6.0
+      ],
+      "mcnemar_p": 0.109375
+    },
+    "C_safe": {
+      "passes": true,
+      "broken": 3,
+      "none_successes": 127
+    },
+    "D_arm_returns": {
+      "passes": true,
+      "returned": 444,
+      "finished": 451,
+      "interrupted": 25
+    }
+  },
+  "summary": {
+    "libero_object": {
+      "none": {
+        "episodes": 40,
+        "successes": 31,
+        "success_ci95": [
+          62.496603595906954,
+          87.68404674532148
+        ],
+        "successes_standard": 30,
+        "mean_steps": 246.375,
+        "mean_wall_s": 29.468397191675002,
+        "with_retreat": 0,
+        "retreats": 0
+      },
+      "alarm": {
+        "episodes": 40,
+        "successes": 31,
+        "success_ci95": [
+          62.496603595906954,
+          87.68404674532148
+        ],
+        "successes_standard": 29,
+        "mean_steps": 244.05,
+        "mean_wall_s": 25.931977944699998,
+        "with_retreat": 11,
+        "retreats": 29
+      },
+      "timer": {
+        "episodes": 40,
+        "successes": 31,
+        "success_ci95": [
+          62.496603595906954,
+          87.68404674532148
+        ],
+        "successes_standard": 30,
+        "mean_steps": 247.15,
+        "mean_wall_s": 27.64074319717499,
+        "with_retreat": 11,
+        "retreats": 11
+      }
+    },
+    "libero_10": {
+      "none": {
+        "episodes": 200,
+        "successes": 96,
+        "success_ci95": [
+          41.17904407948983,
+          54.89633994418346
+        ],
+        "successes_standard": 91,
+        "mean_steps": 646.025,
+        "mean_wall_s": 68.13162467539999,
+        "with_retreat": 0,
+        "retreats": 0
+      },
+      "alarm": {
+        "episodes": 200,
+        "successes": 101,
+        "success_ci95": [
+          43.62687594824017,
+          57.35427804584151
+        ],
+        "successes_standard": 94,
+        "mean_steps": 631.255,
+        "mean_wall_s": 60.52880678094,
+        "with_retreat": 85,
+        "retreats": 218
+      },
+      "timer": {
+        "episodes": 200,
+        "successes": 95,
+        "success_ci95": [
+          40.691500740098604,
+          54.402729289493
+        ],
+        "successes_standard": 87,
+        "mean_steps": 647.195,
+        "mean_wall_s": 62.07664285289496,
+        "with_retreat": 113,
+        "retreats": 218
+      }
+    }
+  },
+  "paired": {
+    "libero_object": {
+      "extended": {
+        "alarm_vs_none": {
+          "pairs": 40,
+          "rescued": 1,
+          "broken": 1,
+          "net_pp": 0.0,
+          "ci95": [
+            -7.5,
+            7.5
+          ],
+          "mcnemar_p": 1.0
+        },
+        "timer_vs_none": {
+          "pairs": 40,
+          "rescued": 0,
+          "broken": 0,
+          "net_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p": 1.0
+        },
+        "alarm_vs_timer": {
+          "pairs": 40,
+          "rescued": 1,
+          "broken": 1,
+          "net_pp": 0.0,
+          "ci95": [
+            -7.5,
+            7.5
+          ],
+          "mcnemar_p": 1.0
+        }
+      },
+      "standard": {
+        "alarm_vs_none": {
+          "pairs": 40,
+          "rescued": 0,
+          "broken": 1,
+          "net_pp": -2.5,
+          "ci95": [
+            -7.5,
+            0.0
+          ],
+          "mcnemar_p": 1.0
+        },
+        "timer_vs_none": {
+          "pairs": 40,
+          "rescued": 0,
+          "broken": 0,
+          "net_pp": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p": 1.0
+        },
+        "alarm_vs_timer": {
+          "pairs": 40,
+          "rescued": 0,
+          "broken": 1,
+          "net_pp": -2.5,
+          "ci95": [
+            -7.5,
+            0.0
+          ],
+          "mcnemar_p": 1.0
+        }
+      }
+    },
+    "libero_10": {
+      "extended": {
+        "alarm_vs_none": {
+          "pairs": 200,
+          "rescued": 7,
+          "broken": 2,
+          "net_pp": 2.5,
+          "ci95": [
+            -0.5,
+            5.5
+          ],
+          "mcnemar_p": 0.1796875
+        },
+        "timer_vs_none": {
+          "pairs": 200,
+          "rescued": 3,
+          "broken": 4,
+          "net_pp": -0.5,
+          "ci95": [
+            -3.0,
+            2.0
+          ],
+          "mcnemar_p": 1.0
+        },
+        "alarm_vs_timer": {
+          "pairs": 200,
+          "rescued": 8,
+          "broken": 2,
+          "net_pp": 3.0,
+          "ci95": [
+            0.0,
+            6.0
+          ],
+          "mcnemar_p": 0.109375
+        }
+      },
+      "standard": {
+        "alarm_vs_none": {
+          "pairs": 200,
+          "rescued": 6,
+          "broken": 3,
+          "net_pp": 1.5,
+          "ci95": [
+            -1.5,
+            4.5
+          ],
+          "mcnemar_p": 0.5078125
+        },
+        "timer_vs_none": {
+          "pairs": 200,
+          "rescued": 3,
+          "broken": 7,
+          "net_pp": -2.0,
+          "ci95": [
+            -5.0,
+            1.0
+          ],
+          "mcnemar_p": 0.34375
+        },
+        "alarm_vs_timer": {
+          "pairs": 200,
+          "rescued": 9,
+          "broken": 2,
+          "net_pp": 3.5,
+          "ci95": [
+            0.5,
+            6.5
+          ],
+          "mcnemar_p": 0.0654296875
+        }
+      }
+    }
+  },
+  "by_first_signal": {
+    "libero_object": {
+      "chatter": {
+        "episodes": 11,
+        "none_success": 2,
+        "alarm_success": 2,
+        "alarm_steps": [
+          131,
+          136,
+          157,
+          137,
+          147,
+          141,
+          130,
+          135,
+          131,
+          138,
+          128
+        ]
+      }
+    },
+    "libero_10": {
+      "drift": {
+        "episodes": 31,
+        "none_success": 6,
+        "alarm_success": 6,
+        "alarm_steps": [
+          220,
+          120,
+          210,
+          500,
+          150,
+          120,
+          260,
+          520,
+          240,
+          430,
+          240,
+          210,
+          240,
+          280,
+          370,
+          170,
+          70,
+          470,
+          220,
+          80,
+          230,
+          80,
+          390,
+          70,
+          90,
+          300,
+          70,
+          80,
+          320,
+          80,
+          370
+        ]
+      },
+      "chatter": {
+        "episodes": 35,
+        "none_success": 0,
+        "alarm_success": 2,
+        "alarm_steps": [
+          144,
+          215,
+          147,
+          171,
+          289,
+          144,
+          248,
+          772,
+          481,
+          464,
+          240,
+          344,
+          240,
+          310,
+          340,
+          337,
+          119,
+          255,
+          263,
+          261,
+          201,
+          259,
+          264,
+          870,
+          334,
+          245,
+          203,
+          229,
+          439,
+          353,
+          311,
+          274,
+          488,
+          812,
+          161
+        ]
+      },
+      "stall": {
+        "episodes": 28,
+        "none_success": 4,
+        "alarm_success": 7,
+        "alarm_steps": [
+          411,
+          270,
+          745,
+          682,
+          215,
+          263,
+          324,
+          266,
+          302,
+          328,
+          648,
+          337,
+          305,
+          326,
+          319,
+          470,
+          301,
+          524,
+          267,
+          267,
+          110,
+          588,
+          893,
+          473,
+          243,
+          311,
+          406,
+          271
+        ]
+      }
+    }
+  },
+  "checks": {
+    "prefix_same": 187,
+    "prefix_total": 232,
+    "online_equals_offline": 240,
+    "episodes": 240,
+    "missing": 0
+  }
+}

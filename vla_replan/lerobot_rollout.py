@@ -118,6 +118,11 @@ class LiberoRollout:
         self.set_seed(self.seed)
         self.policy.reset()
         self.base_env.init_state_id = self.state_id
+        # Ошибка LIBERO: список начальных свойств («ящик открыт», «плита включена») растёт при каждом сбросе и
+        # сдвигает поток случайных чисел, поэтому шкаф, плита и микроволновка встают по-разному при одном seed.
+        # init_state их положение не восстанавливает (найдено в 009). Очищаем список: сброс заполнит его заново.
+        self.base_env._ensure_env()
+        self.base_env._env.env.object_property_initializers.clear()
         observation, _ = self.env.reset(seed=[self.seed], options=self.reset_options)
         # Сброс пересоздаёт симулятор и датчики, поэтому подключаемся заново. Кадр после сброса настоящий.
         self.cameras = None
@@ -232,6 +237,13 @@ class LiberoRollout:
 
         eef = observation["robot_state"]["eef"]
         return np.array(eef["pos"][0], dtype=float), np.array(eef["mat"][0], dtype=float)
+
+    def fixtures(self) -> dict[str, list[float]]:
+        """Положение неподвижных предметов сцены (шкаф, плита, микроволновка): часть модели, а не init_state."""
+        env = self.base_env._env.env
+        model = env.sim.model
+        return {name: [round(float(v), 6) for v in model.body_pos[model.body_name2id(body.root_body)]]
+                for name, body in sorted(env.fixtures_dict.items()) if hasattr(body, "root_body")}
 
     def action_scale(self) -> list[float]:
         """Масштаб команд контроллера (м и рад на единицу) — из самой среды, после reset."""

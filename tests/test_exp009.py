@@ -24,7 +24,7 @@ class Runner(Arm):
 
     def __init__(self, *, device, task_ids, max_steps, variants, suite, lazy_cameras):
         assert lazy_cameras
-        self.lazy_cameras, self.broken = lazy_cameras, False
+        self.lazy_cameras, self.broken, self.drifting, self.resets = lazy_cameras, False, False, 0
         self.max_steps, self.suite = max_steps, suite
         self.variant_info = {"fast": {"precision": "fp16", "num_steps": 3}}
         super().__init__(circle)
@@ -36,7 +36,11 @@ class Runner(Arm):
     def reset(self):
         Runner.log.append((self.suite, self.task_id, self.state_id))
         self.returned = 0
+        self.resets += 1
         return super().reset()
+
+    def fixtures(self):
+        return {"cabinet": [0.0, 0.3, 0.9 + 0.001 * self.resets * self.drifting]}
 
     def step(self, action):
         moved_back = len(self.sent) >= 1 and np.dot(self.sent[-1][:2], np.asarray(action)[0, :2]) < 0
@@ -162,6 +166,27 @@ def test_camera_check_rejects_different_frames():
         exp009.check_cameras(runner)
 
 
+def test_changed_scene_is_rejected(tmp_path, stub, monkeypatch):
+    runner = Runner(device="cpu", task_ids=[0], max_steps=240, variants={}, suite="libero_10", lazy_cameras=True)
+    runner.configure(0, 20, 1020, "fast")
+    assert exp009.check_scene(runner) == {"cabinet": [0.0, 0.3, 0.9]}
+    runner.drifting = True
+    with pytest.raises(RuntimeError, match="Сцена меняется"):
+        exp009.check_scene(runner)
+    monkeypatch.setattr(Runner, "fixtures", lambda self: {"cabinet": [self.resets]})
+    a = args(tmp_path, "--plan", "libero_10:0-0:20-20")
+    a.cache.mkdir()
+    with pytest.raises(RuntimeError, match="отличается от none"):
+        exp009.collect(a, time.monotonic())
+
+
+def test_task_filter(tmp_path):
+    a = args(tmp_path, "--plan", "libero_10:0-9:20-39", "--tasks", "3,8,9")
+    assert sorted(a.plan_map["libero_10"]) == [3, 8, 9] and len(exp009.episodes(a, "libero_10")) == 60
+    with pytest.raises(SystemExit):
+        args(tmp_path, "--plan", "libero_10:0-2:20-39", "--tasks", "9")
+
+
 def fake(state, none, alarm, timer, suite="libero_10", none_alarm=True):
     def row(success):
         return dict(success=success, steps=300 if success else 980, alarms=[[250, "chatter"]] if none_alarm else [],
@@ -185,3 +210,27 @@ def test_verdict_thresholds():
     assert not v["A_retreat_helps"]["passes"]
     broken = [fake(i, True, i >= 3, True) for i in range(20)]
     assert not exp009.analyze(broken, 0, True)["verdict"]["C_safe"]["passes"]
+
+
+def test_combine_drops_affected_tasks(tmp_path, stub):
+    from vla_replan import combine009
+    a = args(tmp_path, "--plan", "libero_10:0-3:20-21")
+    a.cache.mkdir()
+    exp009.collect(a, time.monotonic())
+    eps, missing = exp009.load(a)
+    exp009.write_report(a.out, eps, missing, {}, smoke=False)
+    first = combine009.combine(a.out)["suites"]["libero_10"]
+    assert first["tasks"] == [0, 1, 2] and first["episodes"] == 6
+    assert first["paired"]["extended"]["alarm_vs_none"]["rescued"] == 2 and first["alarmed"]["episodes"] == 2
+    b = exp009.parse_args(["--out", str(tmp_path / "again"), "--cache", str(tmp_path / "cache2"), "--device", "cpu",
+                           "--plan", "libero_10:0-9:20-21", "--tasks", "3,8,9"])
+    b.cache.mkdir()
+    exp009.collect(b, time.monotonic())
+    eps, missing = exp009.load(b)
+    exp009.write_report(b.out, eps, missing, {}, smoke=False)
+    both = combine009.combine(a.out, b.out)["suites"]["libero_10"]
+    assert both["tasks"] == [0, 1, 2, 3, 8, 9] and both["episodes"] == 12
+    combine009.main([str(a.out), str(b.out)])
+    assert (b.out / "combined.json").exists()
+    with pytest.raises(ValueError):
+        combine009.combine(a.out, a.out)
