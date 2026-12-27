@@ -1,0 +1,247 @@
+{
+  "sources": [
+    "results/009_backtrack",
+    "results/009b_fixed_scene"
+  ],
+  "affected": {
+    "libero_10": [
+      3,
+      8,
+      9
+    ]
+  },
+  "suites": {
+    "libero_10": {
+      "episodes": 200,
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "successes": {
+        "none": 87,
+        "alarm": 92,
+        "timer": 87
+      },
+      "successes_standard": {
+        "none": 85,
+        "alarm": 83,
+        "timer": 75
+      },
+      "paired": {
+        "extended": {
+          "alarm_vs_none": {
+            "pairs": 200,
+            "rescued": 6,
+            "broken": 1,
+            "net_pp": 2.5,
+            "ci95": [
+              0.0,
+              5.0
+            ],
+            "mcnemar_p": 0.125
+          },
+          "timer_vs_none": {
+            "pairs": 200,
+            "rescued": 1,
+            "broken": 1,
+            "net_pp": 0.0,
+            "ci95": [
+              -1.5,
+              1.5
+            ],
+            "mcnemar_p": 1.0
+          },
+          "alarm_vs_timer": {
+            "pairs": 200,
+            "rescued": 7,
+            "broken": 2,
+            "net_pp": 2.5,
+            "ci95": [
+              -0.5,
+              5.5
+            ],
+            "mcnemar_p": 0.1796875
+          }
+        },
+        "standard": {
+          "alarm_vs_none": {
+            "pairs": 200,
+            "rescued": 1,
+            "broken": 3,
+            "net_pp": -1.0,
+            "ci95": [
+              -3.0,
+              1.0
+            ],
+            "mcnemar_p": 0.625
+          },
+          "timer_vs_none": {
+            "pairs": 200,
+            "rescued": 0,
+            "broken": 10,
+            "net_pp": -5.0,
+            "ci95": [
+              -8.0,
+              -2.5
+            ],
+            "mcnemar_p": 0.001953125
+          },
+          "alarm_vs_timer": {
+            "pairs": 200,
+            "rescued": 10,
+            "broken": 2,
+            "net_pp": 4.0,
+            "ci95": [
+              1.0,
+              7.5
+            ],
+            "mcnemar_p": 0.03857421875
+          }
+        }
+      },
+      "alarmed": {
+        "episodes": 98,
+        "none": 9,
+        "alarm": 14,
+        "by_first_signal": {
+          "drift": {
+            "episodes": 35,
+            "none": 7,
+            "alarm": 8
+          },
+          "chatter": {
+            "episodes": 34,
+            "none": 0,
+            "alarm": 2
+          },
+          "stall": {
+            "episodes": 29,
+            "none": 2,
+            "alarm": 4
+          }
+        }
+      }
+    },
+    "libero_object": {
+      "episodes": 40,
+      "tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "successes": {
+        "none": 31,
+        "alarm": 31,
+        "timer": 31
+      },
+      "successes_standard": {
+        "none": 30,
+        "alarm": 29,
+        "timer": 30
+      },
+      "paired": {
+        "extended": {
+          "alarm_vs_none": {
+            "pairs": 40,
+            "rescued": 1,
+            "broken": 1,
+            "net_pp": 0.0,
+            "ci95": [
+              -7.5,
+              7.5
+            ],
+            "mcnemar_p": 1.0
+          },
+          "timer_vs_none": {
+            "pairs": 40,
+            "rescued": 0,
+            "broken": 0,
+            "net_pp": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "alarm_vs_timer": {
+            "pairs": 40,
+            "rescued": 1,
+            "broken": 1,
+            "net_pp": 0.0,
+            "ci95": [
+              -7.5,
+              7.5
+            ],
+            "mcnemar_p": 1.0
+          }
+        },
+        "standard": {
+          "alarm_vs_none": {
+            "pairs": 40,
+            "rescued": 0,
+            "broken": 1,
+            "net_pp": -2.5,
+            "ci95": [
+              -7.5,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "timer_vs_none": {
+            "pairs": 40,
+            "rescued": 0,
+            "broken": 0,
+            "net_pp": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          },
+          "alarm_vs_timer": {
+            "pairs": 40,
+            "rescued": 0,
+            "broken": 1,
+            "net_pp": -2.5,
+            "ci95": [
+              -7.5,
+              0.0
+            ],
+            "mcnemar_p": 1.0
+          }
+        }
+      },
+      "alarmed": {
+        "episodes": 11,
+        "none": 2,
+        "alarm": 2,
+        "by_first_signal": {
+          "chatter": {
+            "episodes": 11,
+            "none": 2,
+            "alarm": 2
+          }
+        }
+      }
+    }
+  },
+  "verdict": {
+    "A_retreat_helps": false,
+    "B_signal_beats_timer": false
+  }
+}

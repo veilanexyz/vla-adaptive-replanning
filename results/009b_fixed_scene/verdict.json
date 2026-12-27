@@ -1,0 +1,218 @@
+{
+  "criteria": {
+    "main_suite": "libero_10",
+    "min_net_pp": 5.0,
+    "alpha": 0.05,
+    "max_broken": 0.05,
+    "return_error_m": 0.02,
+    "min_returned": 0.9
+  },
+  "smoke": false,
+  "verdict": {
+    "A_retreat_helps": {
+      "passes": false,
+      "pairs": 60,
+      "rescued": 3,
+      "broken": 0,
+      "net_pp": 5.0,
+      "ci95": [
+        0.0,
+        10.0
+      ],
+      "mcnemar_p": 0.25
+    },
+    "B_signal_beats_timer": {
+      "passes": false,
+      "pairs": 60,
+      "rescued": 3,
+      "broken": 1,
+      "net_pp": 3.3333333333333335,
+      "ci95": [
+        -3.3333333333333335,
+        10.0
+      ],
+      "mcnemar_p": 0.625
+    },
+    "C_safe": {
+      "passes": true,
+      "broken": 0,
+      "none_successes": 31
+    },
+    "D_arm_returns": {
+      "passes": true,
+      "returned": 105,
+      "finished": 107,
+      "interrupted": 5
+    }
+  },
+  "summary": {
+    "libero_10": {
+      "none": {
+        "episodes": 60,
+        "successes": 31,
+        "success_ci95": [
+          39.30759485084357,
+          63.82515871422999
+        ],
+        "successes_standard": 30,
+        "mean_steps": 625.7666666666667,
+        "mean_wall_s": 64.16302164875002,
+        "with_retreat": 0,
+        "retreats": 0
+      },
+      "alarm": {
+        "episodes": 60,
+        "successes": 34,
+        "success_ci95": [
+          44.10321465469485,
+          68.42779960559936
+        ],
+        "successes_standard": 31,
+        "mean_steps": 614.7166666666667,
+        "mean_wall_s": 59.09526929163333,
+        "with_retreat": 21,
+        "retreats": 47
+      },
+      "timer": {
+        "episodes": 60,
+        "successes": 32,
+        "success_ci95": [
+          40.893208671135106,
+          65.372298459012
+        ],
+        "successes_standard": 23,
+        "mean_steps": 647.3833333333333,
+        "mean_wall_s": 59.69756828378339,
+        "with_retreat": 37,
+        "retreats": 65
+      }
+    }
+  },
+  "paired": {
+    "libero_10": {
+      "extended": {
+        "alarm_vs_none": {
+          "pairs": 60,
+          "rescued": 3,
+          "broken": 0,
+          "net_pp": 5.0,
+          "ci95": [
+            0.0,
+            10.0
+          ],
+          "mcnemar_p": 0.25
+        },
+        "timer_vs_none": {
+          "pairs": 60,
+          "rescued": 1,
+          "broken": 0,
+          "net_pp": 1.6666666666666667,
+          "ci95": [
+            0.0,
+            5.0
+          ],
+          "mcnemar_p": 1.0
+        },
+        "alarm_vs_timer": {
+          "pairs": 60,
+          "rescued": 3,
+          "broken": 1,
+          "net_pp": 3.3333333333333335,
+          "ci95": [
+            -3.3333333333333335,
+            10.0
+          ],
+          "mcnemar_p": 0.625
+        }
+      },
+      "standard": {
+        "alarm_vs_none": {
+          "pairs": 60,
+          "rescued": 1,
+          "broken": 0,
+          "net_pp": 1.6666666666666667,
+          "ci95": [
+            0.0,
+            5.0
+          ],
+          "mcnemar_p": 1.0
+        },
+        "timer_vs_none": {
+          "pairs": 60,
+          "rescued": 0,
+          "broken": 7,
+          "net_pp": -11.666666666666666,
+          "ci95": [
+            -20.0,
+            -3.3333333333333335
+          ],
+          "mcnemar_p": 0.015625
+        },
+        "alarm_vs_timer": {
+          "pairs": 60,
+          "rescued": 8,
+          "broken": 0,
+          "net_pp": 13.333333333333334,
+          "ci95": [
+            5.0,
+            21.666666666666668
+          ],
+          "mcnemar_p": 0.0078125
+        }
+      }
+    }
+  },
+  "by_first_signal": {
+    "libero_10": {
+      "stall": {
+        "episodes": 12,
+        "none_success": 0,
+        "alarm_success": 2,
+        "alarm_steps": [
+          282,
+          283,
+          251,
+          275,
+          356,
+          255,
+          278,
+          323,
+          564,
+          475,
+          471,
+          583
+        ]
+      },
+      "drift": {
+        "episodes": 7,
+        "none_success": 2,
+        "alarm_success": 3,
+        "alarm_steps": [
+          170,
+          200,
+          230,
+          330,
+          320,
+          180,
+          760
+        ]
+      },
+      "chatter": {
+        "episodes": 2,
+        "none_success": 0,
+        "alarm_success": 0,
+        "alarm_steps": [
+          628,
+          468
+        ]
+      }
+    }
+  },
+  "checks": {
+    "prefix_same": 58,
+    "prefix_total": 58,
+    "online_equals_offline": 60,
+    "episodes": 60,
+    "missing": 0
+  }
+}
