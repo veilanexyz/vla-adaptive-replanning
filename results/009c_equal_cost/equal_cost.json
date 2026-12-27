@@ -1,0 +1,234 @@
+{
+  "suites": {
+    "libero_spatial": {
+      "tuned_on": "005–007",
+      "tested_on": "008",
+      "signals": "дребезг + зависание + расхождение",
+      "episodes": 50,
+      "fails": 16,
+      "successes": 34,
+      "timeout_only": 132,
+      "timeout_with_alarm": 132,
+      "rate_full": 4.304887313243859,
+      "rate_timeout": 6.1482820976491865,
+      "rate_with_alarm": 6.229388054232319,
+      "lost_timeout": 0,
+      "lost_with_alarm": 0,
+      "gain_pct": 1.3191645291315446,
+      "ci95": [
+        0.0,
+        4.165059776320867
+      ],
+      "same_timeout": {
+        "episodes": 50,
+        "fails": 16,
+        "successes": 34,
+        "timeout_only": 132,
+        "timeout_with_alarm": 132,
+        "rate_full": 4.304887313243859,
+        "rate_timeout": 6.1482820976491865,
+        "rate_with_alarm": 6.229388054232319,
+        "lost_timeout": 0,
+        "lost_with_alarm": 0,
+        "gain_pct": 1.3191645291315446,
+        "ci95": [
+          0.0,
+          4.165059776320867
+        ]
+      },
+      "best_on_test": {
+        "episodes": 50,
+        "fails": 16,
+        "successes": 34,
+        "timeout_only": 132,
+        "timeout_with_alarm": 132,
+        "rate_full": 4.304887313243859,
+        "rate_timeout": 6.1482820976491865,
+        "rate_with_alarm": 6.229388054232319,
+        "lost_timeout": 0,
+        "lost_with_alarm": 0,
+        "gain_pct": 1.3191645291315446,
+        "ci95": [
+          0.0,
+          4.165059776320867
+        ]
+      }
+    },
+    "libero_goal": {
+      "tuned_on": "005–007",
+      "tested_on": "008",
+      "signals": "дребезг + зависание + расхождение",
+      "episodes": 50,
+      "fails": 12,
+      "successes": 38,
+      "timeout_only": 146,
+      "timeout_with_alarm": 146,
+      "rate_full": 5.021805206819083,
+      "rate_timeout": 6.205511954736266,
+      "rate_with_alarm": 6.036596868515375,
+      "lost_timeout": 4,
+      "lost_with_alarm": 6,
+      "gain_pct": -2.7220169335419486,
+      "ci95": [
+        -11.497683993823992,
+        4.423510137210718
+      ],
+      "same_timeout": {
+        "episodes": 50,
+        "fails": 12,
+        "successes": 38,
+        "timeout_only": 146,
+        "timeout_with_alarm": 146,
+        "rate_full": 5.021805206819083,
+        "rate_timeout": 6.205511954736266,
+        "rate_with_alarm": 6.036596868515375,
+        "lost_timeout": 4,
+        "lost_with_alarm": 6,
+        "gain_pct": -2.7220169335419486,
+        "ci95": [
+          -11.497683993823992,
+          4.423510137210718
+        ]
+      },
+      "best_on_test": {
+        "episodes": 50,
+        "fails": 12,
+        "successes": 38,
+        "timeout_only": 135,
+        "timeout_with_alarm": 135,
+        "rate_full": 5.021805206819083,
+        "rate_timeout": 6.411465208372619,
+        "rate_with_alarm": 6.20515803761877,
+        "lost_timeout": 4,
+        "lost_with_alarm": 6,
+        "gain_pct": -3.2177850779637085,
+        "ci95": [
+          -11.882307906458811,
+          3.481201511836085
+        ]
+      }
+    },
+    "libero_10": {
+      "tuned_on": "005–007",
+      "tested_on": "008–009",
+      "signals": "дребезг + зависание + расхождение",
+      "episodes": 250,
+      "fails": 152,
+      "successes": 98,
+      "timeout_only": 301,
+      "timeout_with_alarm": 405,
+      "rate_full": 0.9389581397131387,
+      "rate_timeout": 1.1343403595428179,
+      "rate_with_alarm": 1.2236631128864384,
+      "lost_timeout": 19,
+      "lost_with_alarm": 11,
+      "gain_pct": 7.874422574510254,
+      "ci95": [
+        -1.1612385423062088,
+        18.674750722206703
+      ],
+      "same_timeout": {
+        "episodes": 250,
+        "fails": 152,
+        "successes": 98,
+        "timeout_only": 301,
+        "timeout_with_alarm": 301,
+        "rate_full": 0.9389581397131387,
+        "rate_timeout": 1.1343403595428179,
+        "rate_with_alarm": 1.2119279221814703,
+        "lost_timeout": 19,
+        "lost_with_alarm": 22,
+        "gain_pct": 6.8398838131725315,
+        "ci95": [
+          1.3863738786329405,
+          11.628366233091047
+        ]
+      },
+      "best_on_test": {
+        "episodes": 250,
+        "fails": 152,
+        "successes": 98,
+        "timeout_only": 295,
+        "timeout_with_alarm": 400,
+        "rate_full": 0.9389581397131387,
+        "rate_timeout": 1.1513014077938732,
+        "rate_with_alarm": 1.2294213241008973,
+        "lost_timeout": 19,
+        "lost_with_alarm": 11,
+        "gain_pct": 6.785357490070099,
+        "ci95": [
+          -2.069279814955738,
+          17.39213012460601
+        ]
+      }
+    },
+    "libero_object": {
+      "tuned_on": "003, состояния 3–7",
+      "tested_on": "003 (fast_10, 8–12), 004, 006, 009",
+      "signals": "дребезг + зависание",
+      "episodes": 135,
+      "fails": 26,
+      "successes": 109,
+      "timeout_only": 168,
+      "timeout_with_alarm": 252,
+      "rate_full": 4.865202642385288,
+      "rate_timeout": 5.3166536356528535,
+      "rate_with_alarm": 5.635599978733585,
+      "lost_timeout": 7,
+      "lost_with_alarm": 3,
+      "gain_pct": 5.999005482356701,
+      "ci95": [
+        2.3548381443118327,
+        10.477086025215176
+      ],
+      "same_timeout": {
+        "episodes": 135,
+        "fails": 26,
+        "successes": 109,
+        "timeout_only": 168,
+        "timeout_with_alarm": 168,
+        "rate_full": 4.865202642385288,
+        "rate_timeout": 5.3166536356528535,
+        "rate_with_alarm": 5.514705882352941,
+        "lost_timeout": 7,
+        "lost_with_alarm": 7,
+        "gain_pct": 3.7251297577854725,
+        "ci95": [
+          2.3514184014669315,
+          5.266314125279425
+        ]
+      },
+      "best_on_test": {
+        "episodes": 135,
+        "fails": 26,
+        "successes": 109,
+        "timeout_only": 165,
+        "timeout_with_alarm": 202,
+        "rate_full": 4.865202642385288,
+        "rate_timeout": 5.344231373781829,
+        "rate_with_alarm": 5.66875233969731,
+        "lost_timeout": 7,
+        "lost_with_alarm": 3,
+        "gain_pct": 6.072359956336149,
+        "ci95": [
+          2.722528930596635,
+          10.285285285285294
+        ]
+      }
+    }
+  },
+  "frozen_for_010": {
+    "libero_spatial": {
+      "timeout_only": 132,
+      "with_alarm": 132
+    },
+    "libero_goal": {
+      "timeout_only": 139,
+      "with_alarm": 138
+    },
+    "libero_10": {
+      "timeout_only": 301,
+      "with_alarm": 400
+    }
+  }
+}
