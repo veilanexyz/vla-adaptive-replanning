@@ -160,8 +160,9 @@ vla_replan/
   equal_cost.py       # 009c: сигналы против лучшего тайм-аута, успехи на 1000 шагов
   denoise_probe.py    # 010: запись скоростей денойзинга и сигнал accel
   exp010.py           # 010: accel против монитора, расхождения и тайм-аута
+  exp011.py           # 011: общий детектор из четырёх сигналов на Object
 notebooks/
-  kaggle_002…010_*.ipynb             # по одному ноутбуку на эксперимент
+  kaggle_002…011_*.ipynb             # по одному ноутбуку на эксперимент
   kaggle_run.ipynb                   # sweep по протоколу 001 и проверка скорости 002a
   legacy_001_standalone_sweep.ipynb  # исходный ноутбук, которым получен эксперимент 001
 results/<NNN_имя>/                   # компактные результаты (CSV, JSON, PNG); видео не храним
@@ -183,7 +184,7 @@ python -m vla_replan.analyze report results/001_libero_object_chunk_sweep
 python -m vla_replan.analyze oracle results/001_libero_object_chunk_sweep --select-episodes 3
 ```
 
-**Эксперименты 002–010 (Kaggle):** импортируйте нужный ноутбук из `notebooks/`, выполните его с
+**Эксперименты 002–011 (Kaggle):** импортируйте нужный ноутбук из `notebooks/`, выполните его с
 `MODE = "smoke"`, затем с `MODE = "full"` через **Save Version → Save & Run All**. Ноутбук берёт последний
 `main`, поэтому между `smoke` и `full` не меняйте код прогона.
 

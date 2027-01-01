@@ -145,7 +145,8 @@ class Recorder:
     def predict_chunk(self, observation: dict):
         self.probe.clear()
         chunk = self.runner.predict_chunk(observation)
-        if set(self.probe.paths) != {self.runner.variant_info["fast"]["num_steps"], SHADOW_STEPS}:
+        expected = {self.runner.variant_info["fast"]["num_steps"], self.probe.shadow_steps} - {0}
+        if set(self.probe.paths) != expected:
             raise RuntimeError(f"Записаны не те пути денойзинга: {sorted(self.probe.paths)}.")
         self.calls.append({str(n): to_json(path) for n, path in self.probe.paths.items()})
         self.mismatch = max(self.mismatch, self.probe.mismatch)
@@ -166,10 +167,10 @@ def make_probe(runner, shadow_steps: int = SHADOW_STEPS) -> DenoiseProbe:
     return probe
 
 
-def check_probe(runner, chunks: int = 6) -> float:
+def check_probe(runner, chunks: int = 6, shadow_steps: int = SHADOW_STEPS) -> float:
     """Запись скоростей и теневой путь не должны менять эпизод: действия и траектория совпадают точно.
     Возвращает наибольшее расхождение записанного пути с исполненным действием."""
-    probe, runs, mismatch = make_probe(runner), [], 0.0
+    probe, runs, mismatch = make_probe(runner, shadow_steps), [], 0.0
     try:
         for recorded in (True, False):
             observation, chunks_seen = runner.reset(), []
