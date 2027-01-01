@@ -1,0 +1,1154 @@
+{
+  "criteria": {
+    "signal": "accel3",
+    "alpha": 0.05,
+    "slack_sigma": 0.25,
+    "max_overhead": 0.05,
+    "suites": {
+      "libero_spatial": {
+        "timeout_only": 132,
+        "timeout": 132,
+        "landmark": 100
+      },
+      "libero_goal": {
+        "timeout_only": 139,
+        "timeout": 138,
+        "landmark": 89
+      },
+      "libero_10": {
+        "timeout_only": 301,
+        "timeout": 400,
+        "landmark": 237
+      }
+    }
+  },
+  "smoke": false,
+  "verdict": {
+    "A_sees_failure": {
+      "passes": true,
+      "auc": 0.7113273157989004,
+      "ci95": [
+        0.6458925427406028,
+        0.7739656588253981
+      ]
+    },
+    "B_useful": {
+      "passes": true,
+      "gain_pct": 1.728088748024496,
+      "ci95": [
+        0.164586685744302,
+        3.0436249178094363
+      ]
+    },
+    "C_free": {
+      "passes": true,
+      "overhead": -0.001932526219891817
+    }
+  },
+  "checks": {
+    "episodes": 655,
+    "missing": 0,
+    "path_mismatch": 0.0,
+    "replays": {
+      "libero_spatial": {
+        "episodes": 70,
+        "successes": 68,
+        "same_as_before": 64
+      },
+      "libero_goal": {
+        "episodes": 60,
+        "successes": 60,
+        "same_as_before": 60
+      },
+      "libero_10": {
+        "episodes": 85,
+        "successes": 85,
+        "same_as_before": 85
+      }
+    }
+  },
+  "auc": {
+    "accel3": {
+      "auc": 0.7113273157989004,
+      "ci95": [
+        0.6458925427406028,
+        0.7739656588253981
+      ],
+      "suites": {
+        "libero_spatial": {
+          "auc": 0.7585034013605442,
+          "ci95": [
+            0.6502267573696145,
+            0.8594104308390023
+          ],
+          "fails": 42,
+          "successes": 42,
+          "within_task": 0.7538461538461538,
+          "within_task_pairs": 195
+        },
+        "libero_goal": {
+          "auc": 0.6421180766889836,
+          "ci95": [
+            0.5121728545343883,
+            0.7620206938527084
+          ],
+          "fails": 31,
+          "successes": 53,
+          "within_task": 0.6378378378378379,
+          "within_task_pairs": 185
+        },
+        "libero_10": {
+          "auc": 0.7267801857585139,
+          "ci95": [
+            0.6188080495356038,
+            0.8231424148606811
+          ],
+          "fails": 76,
+          "successes": 34,
+          "within_task": 0.7136752136752137,
+          "within_task_pairs": 234
+        }
+      }
+    },
+    "accel10": {
+      "auc": 0.7039298712797344,
+      "ci95": [
+        0.6395950836901387,
+        0.7651201535586474
+      ],
+      "suites": {
+        "libero_spatial": {
+          "auc": 0.7760770975056689,
+          "ci95": [
+            0.6723356009070295,
+            0.873015873015873
+          ],
+          "fails": 42,
+          "successes": 42,
+          "within_task": 0.7384615384615385,
+          "within_task_pairs": 195
+        },
+        "libero_goal": {
+          "auc": 0.5836883749239197,
+          "ci95": [
+            0.45100426049908704,
+            0.7139379184418746
+          ],
+          "fails": 31,
+          "successes": 53,
+          "within_task": 0.5459459459459459,
+          "within_task_pairs": 185
+        },
+        "libero_10": {
+          "auc": 0.7395510835913313,
+          "ci95": [
+            0.6393188854489165,
+            0.833204334365325
+          ],
+          "fails": 76,
+          "successes": 34,
+          "within_task": 0.7008547008547008,
+          "within_task_pairs": 234
+        }
+      }
+    },
+    "accel3_full": {
+      "auc": 0.7425155366611134,
+      "ci95": [
+        0.6792841139118593,
+        0.8021817223305499
+      ],
+      "suites": {
+        "libero_spatial": {
+          "auc": 0.8180272108843537,
+          "ci95": [
+            0.7222222222222222,
+            0.9036281179138322
+          ],
+          "fails": 42,
+          "successes": 42,
+          "within_task": 0.7948717948717948,
+          "within_task_pairs": 195
+        },
+        "libero_goal": {
+          "auc": 0.6445526475958613,
+          "ci95": [
+            0.5082166768107121,
+            0.7717589774802192
+          ],
+          "fails": 31,
+          "successes": 53,
+          "within_task": 0.6702702702702703,
+          "within_task_pairs": 185
+        },
+        "libero_10": {
+          "auc": 0.756578947368421,
+          "ci95": [
+            0.6520897832817337,
+            0.8486842105263158
+          ],
+          "fails": 76,
+          "successes": 34,
+          "within_task": 0.7008547008547008,
+          "within_task_pairs": 234
+        }
+      }
+    },
+    "accel10_full": {
+      "auc": 0.6905560080158696,
+      "ci95": [
+        0.6274682085613003,
+        0.7544041660893575
+      ],
+      "suites": {
+        "libero_spatial": {
+          "auc": 0.7517006802721088,
+          "ci95": [
+            0.6490929705215419,
+            0.8537414965986394
+          ],
+          "fails": 42,
+          "successes": 42,
+          "within_task": 0.7025641025641025,
+          "within_task_pairs": 195
+        },
+        "libero_goal": {
+          "auc": 0.5730371272063299,
+          "ci95": [
+            0.4388314059646987,
+            0.7078514911746805
+          ],
+          "fails": 31,
+          "successes": 53,
+          "within_task": 0.4783783783783784,
+          "within_task_pairs": 185
+        },
+        "libero_10": {
+          "auc": 0.7337461300309598,
+          "ci95": [
+            0.6323529411764706,
+            0.8289473684210527
+          ],
+          "fails": 76,
+          "successes": 34,
+          "within_task": 0.6837606837606838,
+          "within_task_pairs": 234
+        }
+      }
+    },
+    "accel3_arm": {
+      "auc": 0.6808318661228132,
+      "ci95": [
+        0.6123421411022836,
+        0.7479749115449474
+      ],
+      "suites": {
+        "libero_spatial": {
+          "auc": 0.6848072562358276,
+          "ci95": [
+            0.5651927437641724,
+            0.7981859410430839
+          ],
+          "fails": 42,
+          "successes": 42,
+          "within_task": 0.6871794871794872,
+          "within_task_pairs": 195
+        },
+        "libero_goal": {
+          "auc": 0.6664637857577602,
+          "ci95": [
+            0.5362142422398052,
+            0.7845404747413268
+          ],
+          "fails": 31,
+          "successes": 53,
+          "within_task": 0.6648648648648648,
+          "within_task_pairs": 185
+        },
+        "libero_10": {
+          "auc": 0.6892414860681114,
+          "ci95": [
+            0.5789473684210527,
+            0.7921826625386997
+          ],
+          "fails": 76,
+          "successes": 34,
+          "within_task": 0.7222222222222222,
+          "within_task_pairs": 234
+        }
+      }
+    },
+    "accel3_gripper": {
+      "auc": 0.6965273577031087,
+      "ci95": [
+        0.6334868694514942,
+        0.7573205638143645
+      ],
+      "suites": {
+        "libero_spatial": {
+          "auc": 0.7998866213151927,
+          "ci95": [
+            0.6950113378684807,
+            0.8917233560090703
+          ],
+          "fails": 42,
+          "successes": 42,
+          "within_task": 0.7282051282051282,
+          "within_task_pairs": 195
+        },
+        "libero_goal": {
+          "auc": 0.5450395617772368,
+          "ci95": [
+            0.4175289105295192,
+            0.6731588557516738
+          ],
+          "fails": 31,
+          "successes": 53,
+          "within_task": 0.5702702702702702,
+          "within_task_pairs": 185
+        },
+        "libero_10": {
+          "auc": 0.7302631578947368,
+          "ci95": [
+            0.6203560371517027,
+            0.830108359133127
+          ],
+          "fails": 76,
+          "successes": 34,
+          "within_task": 0.7393162393162394,
+          "within_task_pairs": 234
+        }
+      }
+    },
+    "drift": {
+      "auc": 0.6798957801786336,
+      "ci95": [
+        0.6134167812836882,
+        0.7459996688215793
+      ],
+      "suites": {
+        "libero_spatial": {
+          "auc": 0.753968253968254,
+          "ci95": [
+            0.6502267573696145,
+            0.854875283446712
+          ],
+          "fails": 42,
+          "successes": 42,
+          "within_task": 0.7897435897435897,
+          "within_task_pairs": 195
+        },
+        "libero_goal": {
+          "auc": 0.5733414485696896,
+          "ci95": [
+            0.4394400486914181,
+            0.711503347534997
+          ],
+          "fails": 31,
+          "successes": 53,
+          "within_task": 0.4297297297297297,
+          "within_task_pairs": 185
+        },
+        "libero_10": {
+          "auc": 0.7023993808049536,
+          "ci95": [
+            0.5944272445820433,
+            0.8022445820433437
+          ],
+          "fails": 76,
+          "successes": 34,
+          "within_task": 0.7435897435897436,
+          "within_task_pairs": 234
+        }
+      }
+    },
+    "control_minus_main": {
+      "auc": -0.007397444519166019,
+      "ci95": [
+        -0.05553659352579976,
+        0.040944466785845735
+      ]
+    }
+  },
+  "gain": {
+    "accel3@0.05": {
+      "gain_pct": 1.728088748024496,
+      "ci95": [
+        0.164586685744302,
+        3.0436249178094363
+      ],
+      "suites": {
+        "libero_spatial": {
+          "episodes": 150,
+          "fails": 42,
+          "successes": 108,
+          "timeout": 132,
+          "rate_before": 6.378986866791744,
+          "rate_after": 6.4733134479913685,
+          "gain_pct": 1.4787078758647043,
+          "ci95": [
+            0.4489193869043895,
+            2.8271980332535307
+          ],
+          "caught_before_timeout": 14,
+          "false_alarms": 0,
+          "lost_before": 6,
+          "lost_after": 6
+        },
+        "libero_goal": {
+          "episodes": 150,
+          "fails": 31,
+          "successes": 119,
+          "timeout": 138,
+          "rate_before": 6.6412414518674385,
+          "rate_after": 6.683430386447856,
+          "gain_pct": 0.6352567496029637,
+          "ci95": [
+            0.0,
+            1.664225802156838
+          ],
+          "caught_before_timeout": 4,
+          "false_alarms": 1,
+          "lost_before": 18,
+          "lost_after": 18
+        },
+        "libero_10": {
+          "episodes": 140,
+          "fails": 76,
+          "successes": 64,
+          "timeout": 400,
+          "rate_before": 1.4822265159736376,
+          "rate_after": 1.527735340684981,
+          "gain_pct": 3.0703016186058196,
+          "ci95": [
+            -1.4758472711267623,
+            6.768619223761929
+          ],
+          "caught_before_timeout": 49,
+          "false_alarms": 4,
+          "lost_before": 8,
+          "lost_after": 9
+        }
+      }
+    },
+    "accel10@0.05": {
+      "gain_pct": 2.719893161852601,
+      "ci95": [
+        0.7297283466373669,
+        4.445282701494402
+      ],
+      "suites": {
+        "libero_spatial": {
+          "episodes": 150,
+          "fails": 42,
+          "successes": 108,
+          "timeout": 132,
+          "rate_before": 6.378986866791744,
+          "rate_after": 6.498884995221408,
+          "gain_pct": 1.879579483912086,
+          "ci95": [
+            0.7316917986893046,
+            3.297935492381776
+          ],
+          "caught_before_timeout": 15,
+          "false_alarms": 0,
+          "lost_before": 6,
+          "lost_after": 6
+        },
+        "libero_goal": {
+          "episodes": 150,
+          "fails": 31,
+          "successes": 119,
+          "timeout": 138,
+          "rate_before": 6.6412414518674385,
+          "rate_after": 6.664871415107042,
+          "gain_pct": 0.35580641678008007,
+          "ci95": [
+            -2.1452835118892066,
+            2.566342798322929
+          ],
+          "caught_before_timeout": 8,
+          "false_alarms": 2,
+          "lost_before": 18,
+          "lost_after": 20
+        },
+        "libero_10": {
+          "episodes": 140,
+          "fails": 76,
+          "successes": 64,
+          "timeout": 400,
+          "rate_before": 1.4822265159736376,
+          "rate_after": 1.5700379663726414,
+          "gain_pct": 5.924293584865636,
+          "ci95": [
+            0.6272998600714841,
+            10.657917067375688
+          ],
+          "caught_before_timeout": 50,
+          "false_alarms": 5,
+          "lost_before": 8,
+          "lost_after": 9
+        }
+      }
+    },
+    "accel3@0.10": {
+      "gain_pct": 1.124810598722814,
+      "ci95": [
+        -1.6985478604443325,
+        3.4869443762168166
+      ],
+      "suites": {
+        "libero_spatial": {
+          "episodes": 150,
+          "fails": 42,
+          "successes": 108,
+          "timeout": 132,
+          "rate_before": 6.378986866791744,
+          "rate_after": 6.480881399870382,
+          "gain_pct": 1.597346650909226,
+          "ci95": [
+            -1.8132465704598144,
+            4.498886414253911
+          ],
+          "caught_before_timeout": 21,
+          "false_alarms": 3,
+          "lost_before": 6,
+          "lost_after": 8
+        },
+        "libero_goal": {
+          "episodes": 150,
+          "fails": 31,
+          "successes": 119,
+          "timeout": 138,
+          "rate_before": 6.6412414518674385,
+          "rate_after": 6.525511975008677,
+          "gain_pct": -1.7425880040277675,
+          "ci95": [
+            -6.559122967729447,
+            2.4654482128060318
+          ],
+          "caught_before_timeout": 12,
+          "false_alarms": 14,
+          "lost_before": 18,
+          "lost_after": 25
+        },
+        "libero_10": {
+          "episodes": 140,
+          "fails": 76,
+          "successes": 64,
+          "timeout": 400,
+          "rate_before": 1.4822265159736376,
+          "rate_after": 1.5343960446679736,
+          "gain_pct": 3.5196731492869837,
+          "ci95": [
+            -2.613752358563526,
+            8.55405081495686
+          ],
+          "caught_before_timeout": 54,
+          "false_alarms": 5,
+          "lost_before": 8,
+          "lost_after": 10
+        }
+      }
+    },
+    "accel10@0.10": {
+      "gain_pct": 2.4068858441003815,
+      "ci95": [
+        -1.112612763713546,
+        5.868025921787349
+      ],
+      "suites": {
+        "libero_spatial": {
+          "episodes": 150,
+          "fails": 42,
+          "successes": 108,
+          "timeout": 132,
+          "rate_before": 6.378986866791744,
+          "rate_after": 6.501029866117404,
+          "gain_pct": 1.9132034894287386,
+          "ci95": [
+            -0.8028281779529411,
+            4.193609140561239
+          ],
+          "caught_before_timeout": 23,
+          "false_alarms": 1,
+          "lost_before": 6,
+          "lost_after": 7
+        },
+        "libero_goal": {
+          "episodes": 150,
+          "fails": 31,
+          "successes": 119,
+          "timeout": 138,
+          "rate_before": 6.6412414518674385,
+          "rate_after": 6.214729623544539,
+          "gain_pct": -6.422170183301645,
+          "ci95": [
+            -13.417637716527386,
+            0.20879109663440865
+          ],
+          "caught_before_timeout": 15,
+          "false_alarms": 23,
+          "lost_before": 18,
+          "lost_after": 32
+        },
+        "libero_10": {
+          "episodes": 140,
+          "fails": 76,
+          "successes": 64,
+          "timeout": 400,
+          "rate_before": 1.4822265159736376,
+          "rate_after": 1.656086116478057,
+          "gain_pct": 11.729624226174051,
+          "ci95": [
+            3.9041916167664725,
+            19.117561956568906
+          ],
+          "caught_before_timeout": 62,
+          "false_alarms": 7,
+          "lost_before": 8,
+          "lost_after": 10
+        }
+      }
+    }
+  },
+  "against_timeout": {
+    "libero_spatial": {
+      "old_signals": {
+        "episodes": 150,
+        "fails": 42,
+        "successes": 108,
+        "timeout_only": 132,
+        "timeout_with_alarm": 132,
+        "rate_full": 4.803629408886715,
+        "rate_timeout": 6.4268940798418,
+        "rate_with_alarm": 6.378986866791744,
+        "lost_timeout": 4,
+        "lost_with_alarm": 6,
+        "gain_pct": -0.7454178092076824,
+        "ci95": [
+          -3.8284999789135576,
+          1.6126959650475614
+        ]
+      },
+      "with_accel3": {
+        "episodes": 150,
+        "fails": 42,
+        "successes": 108,
+        "timeout_only": 132,
+        "timeout_with_alarm": 132,
+        "rate_full": 4.803629408886715,
+        "rate_timeout": 6.4268940798418,
+        "rate_with_alarm": 6.4733134479913685,
+        "lost_timeout": 4,
+        "lost_with_alarm": 6,
+        "gain_pct": 0.7222675148041535,
+        "ci95": [
+          -2.5665058803585494,
+          3.5950567969042613
+        ]
+      }
+    },
+    "libero_goal": {
+      "old_signals": {
+        "episodes": 150,
+        "fails": 31,
+        "successes": 119,
+        "timeout_only": 139,
+        "timeout_with_alarm": 138,
+        "rate_full": 5.470258343293187,
+        "rate_timeout": 6.321587281717469,
+        "rate_with_alarm": 6.6412414518674385,
+        "lost_timeout": 18,
+        "lost_with_alarm": 18,
+        "gain_pct": 5.056549184639669,
+        "ci95": [
+          2.609275942609268,
+          7.971732382273289
+        ]
+      },
+      "with_accel3": {
+        "episodes": 150,
+        "fails": 31,
+        "successes": 119,
+        "timeout_only": 139,
+        "timeout_with_alarm": 138,
+        "rate_full": 5.470258343293187,
+        "rate_timeout": 6.321587281717469,
+        "rate_with_alarm": 6.683430386447856,
+        "lost_timeout": 18,
+        "lost_with_alarm": 18,
+        "gain_pct": 5.723928004235046,
+        "ci95": [
+          3.145469874829754,
+          8.698205546492655
+        ]
+      }
+    },
+    "libero_10": {
+      "old_signals": {
+        "episodes": 140,
+        "fails": 76,
+        "successes": 64,
+        "timeout_only": 301,
+        "timeout_with_alarm": 400,
+        "rate_full": 1.1319019489936684,
+        "rate_timeout": 1.22081093015403,
+        "rate_with_alarm": 1.4822265159736376,
+        "lost_timeout": 17,
+        "lost_with_alarm": 8,
+        "gain_pct": 21.413273698870384,
+        "ci95": [
+          7.319164778657439,
+          40.289156714403475
+        ]
+      },
+      "with_accel3": {
+        "episodes": 140,
+        "fails": 76,
+        "successes": 64,
+        "timeout_only": 301,
+        "timeout_with_alarm": 400,
+        "rate_full": 1.1319019489936684,
+        "rate_timeout": 1.22081093015403,
+        "rate_with_alarm": 1.527735340684981,
+        "lost_timeout": 17,
+        "lost_with_alarm": 9,
+        "gain_pct": 25.1410274064491,
+        "ci95": [
+          11.329349451044068,
+          43.149433686518094
+        ]
+      },
+      "old_signals_with_008_009": {
+        "episodes": 390,
+        "fails": 228,
+        "successes": 162,
+        "timeout_only": 301,
+        "timeout_with_alarm": 400,
+        "rate_full": 1.006755203122184,
+        "rate_timeout": 1.1651239562431226,
+        "rate_with_alarm": 1.3174138153409614,
+        "lost_timeout": 36,
+        "lost_with_alarm": 19,
+        "gain_pct": 13.070700184458396,
+        "ci95": [
+          5.41605142515269,
+          22.18982888772203
+        ]
+      }
+    }
+  },
+  "rules": {
+    "accel3@0.05": {
+      "libero_spatial": {
+        "mean": 0.22483994475138117,
+        "slack": 0.020639977896939114,
+        "threshold": 0.6707503867583985,
+        "episodes": 68,
+        "alpha": 0.05
+      },
+      "libero_goal": {
+        "mean": 0.20896998379254458,
+        "slack": 0.02119752938280187,
+        "threshold": 0.9346074604739605,
+        "episodes": 60,
+        "alpha": 0.05
+      },
+      "libero_10": {
+        "mean": 0.2149960295434199,
+        "slack": 0.022175231700991796,
+        "threshold": 1.3822623425782363,
+        "episodes": 85,
+        "alpha": 0.05
+      }
+    },
+    "accel10@0.05": {
+      "libero_spatial": {
+        "mean": 0.6650042403314916,
+        "slack": 0.05124423764927158,
+        "threshold": 1.588037610096183,
+        "episodes": 68,
+        "alpha": 0.05
+      },
+      "libero_goal": {
+        "mean": 0.6284518152350081,
+        "slack": 0.05081641664666079,
+        "threshold": 1.577574144946649,
+        "episodes": 60,
+        "alpha": 0.05
+      },
+      "libero_10": {
+        "mean": 0.6780852596239929,
+        "slack": 0.060850170558533014,
+        "threshold": 3.529535698174742,
+        "episodes": 85,
+        "alpha": 0.05
+      }
+    },
+    "accel3_full@0.05": {
+      "libero_spatial": {
+        "mean": 0.4962573066298343,
+        "slack": 0.03917609987725342,
+        "threshold": 1.0703029674645612,
+        "episodes": 68,
+        "alpha": 0.05
+      },
+      "libero_goal": {
+        "mean": 0.46416119935170186,
+        "slack": 0.03653823295335136,
+        "threshold": 1.2671228384747337,
+        "episodes": 60,
+        "alpha": 0.05
+      },
+      "libero_10": {
+        "mean": 0.49389545210384955,
+        "slack": 0.042828851285415005,
+        "threshold": 2.526766966107354,
+        "episodes": 85,
+        "alpha": 0.05
+      }
+    },
+    "accel10_full@0.05": {
+      "libero_spatial": {
+        "mean": 0.8256305248618784,
+        "slack": 0.060405558325705766,
+        "threshold": 1.6166595840620797,
+        "episodes": 68,
+        "alpha": 0.05
+      },
+      "libero_goal": {
+        "mean": 0.7745838411669368,
+        "slack": 0.059012097253568534,
+        "threshold": 1.616720307897473,
+        "episodes": 60,
+        "alpha": 0.05
+      },
+      "libero_10": {
+        "mean": 0.8397235675917637,
+        "slack": 0.07122883154244047,
+        "threshold": 4.130075223376489,
+        "episodes": 85,
+        "alpha": 0.05
+      }
+    },
+    "accel3_arm@0.05": {
+      "libero_spatial": {
+        "mean": 0.2354396132596685,
+        "slack": 0.021077760409546044,
+        "threshold": 0.5965815159694254,
+        "episodes": 68,
+        "alpha": 0.05
+      },
+      "libero_goal": {
+        "mean": 0.22114858995137762,
+        "slack": 0.02305957134596762,
+        "threshold": 1.184775516107964,
+        "episodes": 60,
+        "alpha": 0.05
+      },
+      "libero_10": {
+        "mean": 0.2183564503133393,
+        "slack": 0.02119076287385353,
+        "threshold": 1.5127262285664935,
+        "episodes": 85,
+        "alpha": 0.05
+      }
+    },
+    "accel3_gripper@0.05": {
+      "libero_spatial": {
+        "mean": 0.11847707182320442,
+        "slack": 0.03437745443823098,
+        "threshold": 0.7087009474771293,
+        "episodes": 68,
+        "alpha": 0.05
+      },
+      "libero_goal": {
+        "mean": 0.10686175040518639,
+        "slack": 0.029180510719065952,
+        "threshold": 0.728436433254486,
+        "episodes": 60,
+        "alpha": 0.05
+      },
+      "libero_10": {
+        "mean": 0.15323634288272156,
+        "slack": 0.04804323716023673,
+        "threshold": 2.646601259871126,
+        "episodes": 85,
+        "alpha": 0.05
+      }
+    },
+    "drift@0.05": {
+      "libero_spatial": {
+        "mean": 0.6126513262195122,
+        "slack": 0.06824994121068267,
+        "threshold": 1.8268711279886356,
+        "episodes": 68,
+        "alpha": 0.05
+      },
+      "libero_goal": {
+        "mean": 0.6130244883303411,
+        "slack": 0.07725236872576097,
+        "threshold": 2.5824557147194898,
+        "episodes": 60,
+        "alpha": 0.05
+      },
+      "libero_10": {
+        "mean": 0.5376707398790135,
+        "slack": 0.07470866631364016,
+        "threshold": 5.1836518761469295,
+        "episodes": 85,
+        "alpha": 0.05
+      }
+    },
+    "accel3@0.10": {
+      "libero_spatial": {
+        "mean": 0.22483994475138117,
+        "slack": 0.020639977896939114,
+        "threshold": 0.4334402320550393,
+        "episodes": 68,
+        "alpha": 0.1
+      },
+      "libero_goal": {
+        "mean": 0.20896998379254458,
+        "slack": 0.02119752938280187,
+        "threshold": 0.4925499472986142,
+        "episodes": 60,
+        "alpha": 0.1
+      },
+      "libero_10": {
+        "mean": 0.2149960295434199,
+        "slack": 0.022175231700991796,
+        "threshold": 1.0790836038226483,
+        "episodes": 85,
+        "alpha": 0.1
+      }
+    },
+    "accel10@0.10": {
+      "libero_spatial": {
+        "mean": 0.6650042403314916,
+        "slack": 0.05124423764927158,
+        "threshold": 1.1746530440384737,
+        "episodes": 68,
+        "alpha": 0.1
+      },
+      "libero_goal": {
+        "mean": 0.6284518152350081,
+        "slack": 0.05081641664666079,
+        "threshold": 0.9032823768283171,
+        "episodes": 60,
+        "alpha": 0.1
+      },
+      "libero_10": {
+        "mean": 0.6780852596239929,
+        "slack": 0.060850170558533014,
+        "threshold": 2.416303977444639,
+        "episodes": 85,
+        "alpha": 0.1
+      }
+    },
+    "accel3_full@0.10": {
+      "libero_spatial": {
+        "mean": 0.4962573066298343,
+        "slack": 0.03917609987725342,
+        "threshold": 0.8388131869858246,
+        "episodes": 68,
+        "alpha": 0.1
+      },
+      "libero_goal": {
+        "mean": 0.46416119935170186,
+        "slack": 0.03653823295335136,
+        "threshold": 0.7474128384747339,
+        "episodes": 60,
+        "alpha": 0.1
+      },
+      "libero_10": {
+        "mean": 0.49389545210384955,
+        "slack": 0.042828851285415005,
+        "threshold": 1.651972538993238,
+        "episodes": 85,
+        "alpha": 0.1
+      }
+    },
+    "accel10_full@0.10": {
+      "libero_spatial": {
+        "mean": 0.8256305248618784,
+        "slack": 0.060405558325705766,
+        "threshold": 1.4067578336248319,
+        "episodes": 68,
+        "alpha": 0.1
+      },
+      "libero_goal": {
+        "mean": 0.7745838411669368,
+        "slack": 0.059012097253568534,
+        "threshold": 1.4667562463179784,
+        "episodes": 60,
+        "alpha": 0.1
+      },
+      "libero_10": {
+        "mean": 0.8397235675917637,
+        "slack": 0.07122883154244047,
+        "threshold": 3.190046412121144,
+        "episodes": 85,
+        "alpha": 0.1
+      }
+    },
+    "accel3_arm@0.10": {
+      "libero_spatial": {
+        "mean": 0.2354396132596685,
+        "slack": 0.021077760409546044,
+        "threshold": 0.46549313165392725,
+        "episodes": 68,
+        "alpha": 0.1
+      },
+      "libero_goal": {
+        "mean": 0.22114858995137762,
+        "slack": 0.02305957134596762,
+        "threshold": 0.554877354810619,
+        "episodes": 60,
+        "alpha": 0.1
+      },
+      "libero_10": {
+        "mean": 0.2183564503133393,
+        "slack": 0.02119076287385353,
+        "threshold": 1.1029362285664932,
+        "episodes": 85,
+        "alpha": 0.1
+      }
+    },
+    "accel3_gripper@0.10": {
+      "libero_spatial": {
+        "mean": 0.11847707182320442,
+        "slack": 0.03437745443823098,
+        "threshold": 0.6400709474771291,
+        "episodes": 68,
+        "alpha": 0.1
+      },
+      "libero_goal": {
+        "mean": 0.10686175040518639,
+        "slack": 0.029180510719065952,
+        "threshold": 0.6290477388757477,
+        "episodes": 60,
+        "alpha": 0.1
+      },
+      "libero_10": {
+        "mean": 0.15323634288272156,
+        "slack": 0.04804323716023673,
+        "threshold": 2.363201679828167,
+        "episodes": 85,
+        "alpha": 0.1
+      }
+    },
+    "drift@0.10": {
+      "libero_spatial": {
+        "mean": 0.6126513262195122,
+        "slack": 0.06824994121068267,
+        "threshold": 1.4491898605584408,
+        "episodes": 68,
+        "alpha": 0.1
+      },
+      "libero_goal": {
+        "mean": 0.6130244883303411,
+        "slack": 0.07725236872576097,
+        "threshold": 2.3046388576633876,
+        "episodes": 60,
+        "alpha": 0.1
+      },
+      "libero_10": {
+        "mean": 0.5376707398790135,
+        "slack": 0.07470866631364016,
+        "threshold": 4.1592806885322355,
+        "episodes": 85,
+        "alpha": 0.1
+      }
+    }
+  },
+  "timing": {
+    "libero_10": {
+      "usual": 0.2616873435000002,
+      "recorded": 0.2582232634999855,
+      "with_shadow": 0.7971104800000148,
+      "overhead": -0.013237476271047655,
+      "shadow_overhead": 2.0460413917573135,
+      "reps": 20
+    },
+    "libero_goal": {
+      "usual": 0.26229424199999585,
+      "recorded": 0.2617873515000042,
+      "with_shadow": 0.7904384800000344,
+      "overhead": -0.001932526219891817,
+      "shadow_overhead": 2.013556355537713,
+      "reps": 20
+    },
+    "libero_spatial": {
+      "usual": 0.2592039270000157,
+      "recorded": 0.25796360350000214,
+      "with_shadow": 0.7639456114999916,
+      "overhead": -0.004785126191446554,
+      "shadow_overhead": 1.9472763794197658,
+      "reps": 20
+    }
+  },
+  "scales": {
+    "libero_spatial": {
+      "3": [
+        0.9641,
+        0.83707,
+        0.94057,
+        0.74592,
+        0.83947,
+        0.72454,
+        0.86863
+      ],
+      "10": [
+        0.92246,
+        0.79778,
+        0.89721,
+        0.73419,
+        0.82881,
+        0.70178,
+        0.8294
+      ]
+    },
+    "libero_goal": {
+      "3": [
+        0.95081,
+        0.83591,
+        0.90716,
+        0.84954,
+        0.88449,
+        0.90058,
+        0.85915
+      ],
+      "10": [
+        0.91625,
+        0.80097,
+        0.86905,
+        0.82836,
+        0.8701,
+        0.86298,
+        0.81572
+      ]
+    },
+    "libero_10": {
+      "3": [
+        0.78119,
+        0.82926,
+        0.78755,
+        0.80013,
+        0.7343,
+        0.9582,
+        0.87175
+      ],
+      "10": [
+        0.75237,
+        0.79364,
+        0.75349,
+        0.78048,
+        0.72149,
+        0.91973,
+        0.83179
+      ]
+    }
+  }
+}

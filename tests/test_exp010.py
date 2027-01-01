@@ -248,3 +248,13 @@ def test_gain_agrees_with_equal_cost_and_counts_losses():
         assert s["rate_before"] == pytest.approx(equal_cost.rate(group, conf["timeout"], False))
     assert d["gain_pct"] == pytest.approx(np.mean([s["gain_pct"] for s in d["suites"].values()]))
     assert d["ci95"][0] < d["gain_pct"] < d["ci95"][1]
+
+
+def test_stored_verdict_is_reproducible_from_tables():
+    out = RESULTS / "010_denoise_accel"
+    stored = json.loads((out / "verdict.json").read_text(encoding="utf-8"))
+    fresh = exp010.analyze(exp010.read_tables(out), 0, stored["timing"], smoke=False, mismatch=0.0)
+    for name, key in (("A_sees_failure", "auc"), ("B_useful", "gain_pct")):
+        assert fresh["verdict"][name]["passes"] is stored["verdict"][name]["passes"] is True
+        assert fresh["verdict"][name][key] == pytest.approx(stored["verdict"][name][key])
+        assert fresh["verdict"][name]["ci95"] == pytest.approx(stored["verdict"][name]["ci95"])
